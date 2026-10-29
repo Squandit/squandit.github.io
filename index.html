@@ -26,8 +26,8 @@
   Details (the small things): relative line numbers that follow the cursor,
   cursorline highlight, workspace indicator that follows scroll, live clock,
   hover previews built from each project's real behaviour (the LCD shows the
-  same characters as the Arduino code, the renderer draws one pixel per frame
-  like the real one), vim command line with :colo and :q.
+  same characters as the Arduino code, desk tiles like its riced layout,
+  the usage meter warns at 80 and 95 like the real plugin), vim command line with :colo and :q.
 
   Every scheme's text colours are checked to 4.5:1 or better against its
   background. Where a scheme's own accent fails (Rose Pine Dawn's love/iris),
@@ -78,6 +78,8 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .mono { font-family: "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+p .mono { font-size: .82em; }
+@media (max-width: 560px) { .conf { font-size: 12px; } .conf span.c { display: none; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -80px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 20; }
 .skip:focus { top: 8px; }
@@ -248,8 +250,6 @@ h2 b { color: var(--accent); font-weight: 700; }
 .lcd .row + .row { margin-top: 3px; }
 .lcd .cell { height: 20px; display: grid; place-items: center; font: 600 15px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 75%; color: #1D2A0C; background: rgba(29,42,12,.06); }
 
-/* preview: renderer */
-.rnd { display: block; background: #000; border-radius: 4px; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--line); }
 
 /* preview: running predictor */
 .pred { font: 400 13px/1.8 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
@@ -266,6 +266,52 @@ h2 b { color: var(--accent); font-weight: 700; }
 .pred .pace { color: var(--muted); }
 .pred .err { color: var(--num); }
 .peek .pred { width: 320px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+
+
+/* group headings */
+.group { font: 400 12px/1.6 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; color: var(--muted); padding-top: 14px; }
+.ln.grp { --gutter-top: 1.45em; }
+.ln.grp::before { padding-top: 15px; }
+#proj > li:first-child .group { padding-top: 4px; }
+#proj > li:first-child .ln.grp::before { padding-top: 5px; }
+
+/* preview: pipeline */
+.pipe { margin: 0; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.55 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; color: var(--fg); overflow-x: auto; }
+.pipe .hl { color: var(--muted); transition: color .25s ease; }
+.pipe .hl.on { color: var(--str); }
+
+/* preview: desk riced */
+.desk { width: 320px; padding: 6px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 500 10px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.dbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 8px; color: var(--muted); }
+.dbar b { color: var(--accent); }
+.meters { display: flex; gap: 10px; }
+.meters span { display: flex; align-items: center; gap: 4px; }
+.meters i { display: block; width: 36px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--warm) calc(var(--v) * 100%), var(--line) 0); }
+.tiles { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5px; height: 130px; }
+.tiles .col { display: grid; grid-template-rows: 1.4fr 1fr; gap: 5px; }
+.win { border: 1.5px solid var(--line); border-radius: 4px; padding: 6px; color: var(--muted); transition: border-color .25s ease, color .25s ease; overflow: hidden; }
+.win.focus { border-color: var(--accent); color: var(--fg); }
+.win p { height: 4px; margin: 6px 0 0; border-radius: 2px; background: var(--line); }
+.win p.short { width: 55%; }
+
+/* preview: usage meter */
+.usage { width: 300px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.usage .u { display: grid; grid-template-columns: 7ch 1fr 4ch; align-items: center; gap: 10px; margin-bottom: 10px; }
+.usage .bar { position: relative; height: 8px; border-radius: 3px; background: var(--line); }
+.usage .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--accent); transition: width .5s cubic-bezier(.16,1,.3,1), background-color .25s ease; }
+.usage .bar s { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.usage .u.warn .bar i { background: var(--num); }
+.usage .pct { text-align: right; }
+.usage .note { color: var(--muted); font-size: 11px; }
+
+/* preview: themes */
+.themes { display: flex; gap: 10px; }
+.th { width: 150px; padding: 6px; border-radius: 6px; background: var(--tb); color: var(--tf); font: 500 10px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; box-shadow: 0 0 0 1px var(--line); }
+.tbar { display: flex; align-items: center; gap: 4px; padding: 2px 2px 7px; }
+.tbar i { width: 6px; height: 6px; border-radius: 50%; }
+.tbar span { margin-left: auto; opacity: .8; }
+.tw { height: 64px; border: 1.5px solid; border-radius: 4px; padding: 7px; }
+.tw code { font: inherit; }
 
 /* ---------- config ---------- */
 .conf { font: 400 14px/1.6 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; white-space: pre-wrap; word-break: break-word; }
@@ -331,7 +377,7 @@ footer p { margin: 0 0 6px; }
     <div class="ln"><div class="handle mono"><a href="https://github.com/Squandit">squandit</a> on most things</div></div>
     <div class="ln cont blank" aria-hidden="true"></div>
     <div class="ln"><p class="bio">I make tools for things I already do: orienteering, running, and keeping two Arch machines exactly how I like them.</p></div>
-    <div class="ln"><p class="bio">Right now that means event software for orienteering clubs, and learning Rust the slow way.</p></div>
+    <div class="ln"><p class="bio">Right now that means event software for orienteering clubs, a web UI for Claude Code, and learning Rust the slow way.</p></div>
   </section>
 
   <section id="work" data-ws="work" aria-labelledby="work-h">
@@ -402,30 +448,69 @@ function tick() {
 tick(); setInterval(tick, 10e3);
 
 /* ---------- projects ---------- */
-const PROJECTS = [
-  {
-    id: 'control', name: 'Control', meta: 'python, 2026',
-    body: `<p>Orienteering event software for club events and championships. It runs on one Windows laptop at the finish: SportIdent cards download at the desk, split slips print straight away, and runners get live results on their phones over the finish WiFi.</p>
-           <p>Started as better-meos, a friendlier alternative to MeOS. Now on v1.3.0: about 13,700 lines of Python, with a stress suite that runs a 2,000-runner event against the real app.</p>`,
-    links: [['source', 'https://github.com/Squandit/better-meos'], ['latest release', 'https://github.com/Squandit/better-meos/releases/latest']],
-    preview: 'board',
-  },
-  {
-    id: 'running', name: 'running_app', meta: 'rust',
-    body: `<p>A run log for the terminal. Runs go into SQLite, it keeps my PBs, and it predicts race times with Riegel's formula: T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup>. Try it on yours.</p>`,
-    preview: 'pred', inlineAlways: true,
-  },
-  {
-    id: 'lcd', name: 'cool-green-displays', meta: 'rust, arduino',
-    body: `<p>My PC's CPU and RAM load, plus CPU, GPU and RAM temperatures, on a 16×2 character LCD on the desk. Rust reads the sensors once a second and sends a packed struct over serial to an Arduino, which draws it.</p>
-           <p>The little graphs are the last five seconds, drawn with <span class="mono">_ o x #</span> for under 25, 50, 75 and over 75 percent.</p>`,
-    preview: 'lcd',
-  },
-  {
-    id: 'renderer', name: 'renderer', meta: 'rust',
-    body: `<p>A software rasteriser in Rust, on top of minifb, started in October. So far it draws one diagonal line, one pixel per frame. Triangles are next.</p>`,
-    preview: 'rnd',
-  },
+const GROUPS = [
+  ['orienteering and running', [
+    {
+      id: 'meos', name: 'better-meos', meta: 'python',
+      body: `<p>Orienteering event software for club events and championships, now called Control. It runs on one Windows laptop at the finish: SportIdent cards download at the desk, split slips print straight away, and runners get live results on their phones over the finish WiFi.</p>
+             <p>Started as a friendlier alternative to MeOS. On v1.3.0 now: about 13,700 lines of Python, with a stress suite that runs a 2,000-runner event against the real app.</p>`,
+      links: [['source', 'https://github.com/Squandit/better-meos'], ['installer', 'https://github.com/Squandit/better-meos/releases/latest']],
+      preview: 'board',
+    },
+    {
+      id: 'otrack', name: 'orienteering-tracker', meta: 'react, python',
+      body: `<p>My Garmin runs on a dashboard I can open on my phone. A Python script on my PC pulls from Garmin Connect every morning (Garmin blocks cloud IPs, so it can't run anywhere else), pushes it to a Netlify site, and the same site writes a short markdown brief for my daily Claude automation.</p>`,
+      preview: 'pipe',
+    },
+    {
+      id: 'running', name: 'running_app', meta: 'rust',
+      body: `<p>A run log for the terminal. Runs go into SQLite, it keeps my PBs, and it predicts race times with Riegel's formula: T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup>. Try it on yours.</p>`,
+      preview: 'pred', inlineAlways: true,
+    },
+  ]],
+  ['claude code', [
+    {
+      id: 'desk', name: 'desk', meta: 'node, v0.8.0',
+      body: `<p>A local web UI for Claude Code. Several sessions side by side, permission prompts as allow and deny cards, and my plan's 5-hour and weekly usage always on screen. It drives the <span class="mono">claude</span> CLI, so every session can be resumed in the terminal and the other way round.</p>
+             <p>Auto route has Haiku read each message and send it to the cheapest model that can handle it, for about a fifth of a cent. Crew mode has Opus plan a job and hand each task to the cheapest helper, moving failed tasks up a level. And there's a riced layout: every session is a window, tiled like Hyprland, with a waybar on top and a <span class="mono">desk.conf</span> you edit live.</p>`,
+      links: [['source', 'https://github.com/Squandit/coolclaudecode']],
+      preview: 'desk',
+    },
+    {
+      id: 'mods', name: 'claude-mods', meta: 'typescript',
+      body: `<p>My Claude Code plugins, as a private marketplace. A docked usage meter with 5-hour and weekly bars that warns at 80 and 95 percent, a list of every file Claude edited this session, and a system pane with live CPU and GPU graphs, temps and top processes.</p>`,
+      preview: 'usage',
+    },
+  ]],
+  ['the desk', [
+    {
+      id: 'dots', name: 'linux-dotfiles', meta: 'lua',
+      body: `<p>My Arch and Hyprland rice, on top of Dusky, with the Hyprland config in Lua. Two themes on two branches: Catppuccin Mocha, and a Ferris one in warm brown and crab orange. Matugen pulls the colours for GTK, rofi, mako and the window borders out of the wallpaper.</p>`,
+      preview: 'themes',
+    },
+    {
+      id: 'lcd', name: 'cool-green-displays', meta: 'rust, arduino',
+      body: `<p>My PC's CPU and RAM load, plus CPU, GPU and RAM temperatures, on a 16×2 character LCD on the desk. Rust reads the sensors once a second and sends a packed struct over serial to an Arduino, which draws it.</p>
+             <p>The little graphs are the last five seconds, drawn with <span class="mono">_ o x #</span> for under 25, 50, 75 and over 75 percent.</p>`,
+      preview: 'lcd',
+    },
+    {
+      id: 'vsc', name: 'vsc-rice', meta: 'shell',
+      body: `<p>My VS Code setup in one script: Tokyo Night, Catppuccin icons, JetBrainsMono Nerd Font, minimap off, smooth cursor. Backs up your old settings before it touches anything.</p>`,
+      links: [['source', 'https://github.com/Squandit/vsc-rice']],
+    },
+  ]],
+  ['school', [
+    {
+      id: 'study', name: 'study', meta: 'react, workers',
+      body: `<p>Homework and due dates, notes, a study timer and marks, in one app on my phone. Same design system as Control with a different palette, running on Cloudflare Workers with D1 underneath.</p>`,
+    },
+    {
+      id: 'habits', name: 'habit-tracker-web', meta: 'python, flask',
+      body: `<p>A habit tracker with two front ends over one SQLite database: a command line tool, and a Flask app with a web page. The one I built to learn SQLite.</p>`,
+      links: [['source', 'https://github.com/Squandit/habit-tracker-web']],
+    },
+  ]],
 ];
 
 const previews = {
@@ -471,20 +556,44 @@ const previews = {
     const timer = reduce ? 0 : setInterval(frame, 1000);
     return () => clearInterval(timer);
   },
-  rnd(el) {
-    const W = 200, H = 100;
-    el.innerHTML = `<canvas class="rnd" width="${W}" height="${H}" style="width:${W * 1.5}px;height:${H * 1.5}px" role="img" aria-label="Black window with a white diagonal line being drawn one pixel at a time"></canvas>`;
-    const c = el.querySelector('canvas').getContext('2d');
-    let i = 0, raf;
-    const loop = () => {
-      if (i === 0) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); }
-      c.fillStyle = '#fff'; c.fillRect(i + 4, i + 4, 1, 1);
-      i = i >= H - 9 ? 0 : i + 1;
-      raf = setTimeout(() => requestAnimationFrame(loop), i === 0 ? 900 : 28);
+  pipe(el) {
+    el.innerHTML = `<pre class="pipe" aria-label="Garmin watch to Garmin Connect, synced by a script on my PC each morning to a Netlify site, which serves a phone dashboard and a brief for Claude">Garmin watch → Garmin Connect
+        │  sync.py, every morning
+        ▼
+  Netlify site ─ /api/ingest ─▶ blobs
+        │
+        ├─ dashboard   <span class="hl">phone</span>
+        └─ summary.md  <span class="hl">claude</span></pre>`;
+    const hls = el.querySelectorAll('.hl'); let i = 0, t;
+    if (!reduce) t = setInterval(() => { hls.forEach((h, k) => h.classList.toggle('on', k === i % 2)); i++; }, 900);
+    return () => clearInterval(t);
+  },
+  desk(el) {
+    el.innerHTML = `<div class="desk" role="img" aria-label="desk in riced layout: a bar with workspaces and usage meters over three tiled session windows">
+      <div class="dbar"><span><b>1</b> 2 3</span><span class="meters"><span>5h <i style="--v:.42"></i></span><span>wk <i style="--v:.68"></i></span></span></div>
+      <div class="tiles"><div class="win a"><span>control</span><p></p><p></p><p class="short"></p></div><div class="col"><div class="win b"><span>study</span><p></p><p class="short"></p></div><div class="win c"><span>dotfiles</span><p class="short"></p></div></div></div></div>`;
+    const wins = el.querySelectorAll('.win'); let i = 0, t;
+    if (!reduce) t = setInterval(() => { wins.forEach((w, k) => w.classList.toggle('focus', k === i % 3)); i++; }, 1100);
+    wins[0].classList.add('focus');
+    return () => clearInterval(t);
+  },
+  usage(el) {
+    el.innerHTML = `<div class="usage"><div class="u"><span>5-hour</span><b class="bar"><i></i><s style="left:80%"></s><s style="left:95%"></s></b><span class="pct"></span></div>
+      <div class="u"><span>weekly</span><b class="bar"><i></i><s style="left:80%"></s><s style="left:95%"></s></b><span class="pct"></span></div><div class="note"></div></div>`;
+    const bars = el.querySelectorAll('.u'), note = el.querySelector('.note');
+    let v = [38, 71], t;
+    const draw = () => {
+      bars.forEach((b, k) => { b.querySelector('i').style.width = v[k] + '%'; b.querySelector('.pct').textContent = Math.round(v[k]) + '%'; b.classList.toggle('warn', v[k] >= 80); });
+      note.textContent = v[1] >= 80 ? 'weekly at 80%: slow down' : 'resets Mon 09:00';
     };
-    if (reduce) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; for (let k = 0; k < H - 8; k++) c.fillRect(k + 4, k + 4, 1, 1); }
-    else loop();
-    return () => clearTimeout(raf);
+    draw();
+    if (!reduce) t = setInterval(() => { v = [v[0] + 7 > 100 ? 12 : v[0] + 7, v[1] >= 86 ? 71 : v[1] + 3]; draw(); }, 900);
+    return () => clearInterval(t);
+  },
+  themes(el) {
+    const win = (name, bg, fg, a, b, c) => `<div class="th" style="--tb:${bg};--tf:${fg}"><div class="tbar"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i><span>${name}</span></div><div class="tw" style="border-color:${a}"><code><span style="color:${a}">❯</span> fastfetch</code></div></div>`;
+    el.innerHTML = `<div class="themes">${win('main', '#1E1E2E', '#CDD6F4', '#CBA6F7', '#89B4FA', '#F38BA8')}${win('ferris', '#2A1D18', '#F2E1D9', '#F05C49', '#FF8A5C', '#F6C177')}</div>`;
+    return () => {};
   },
   pred(el) {
     const id = 'p' + Math.random().toString(36).slice(2, 7);
@@ -507,39 +616,42 @@ const previews = {
 };
 
 const projEl = $('#proj');
-PROJECTS.forEach(p => {
-  const li = document.createElement('li');
-  li.innerHTML = `
-    <div class="ln" data-proj="${p.id}">
-      <div><button class="proj-head" type="button" aria-expanded="false" aria-controls="body-${p.id}">
-        <span class="proj-name"><span class="caret" aria-hidden="true">›</span>${p.name}</span>
-        <span class="proj-meta">${p.meta}</span>
-      </button></div>
-    </div>
-    <div class="ln cont"><div class="proj-body" id="body-${p.id}"><div>
-      ${p.body}
-      <div class="inline-preview" ${p.inlineAlways ? 'style="display:block"' : ''}></div>
-      <div class="links">${p.links ? p.links.map(([t, u]) => `<a href="${u}">${t} <span aria-hidden="true">↗</span></a>`).join('') : '<span class="private">private repo</span>'}</div>
-    </div></div></div>`;
-  projEl.appendChild(li);
-  const btn = li.querySelector('.proj-head'), body = li.querySelector('.proj-body'), inline = li.querySelector('.inline-preview');
-  let stop = null;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', open);
-    body.classList.toggle('open', open);
-    body.firstElementChild.inert = !open;
-    if (open && !stop && getComputedStyle(inline).display !== 'none') stop = previews[p.preview](inline);
-    if (!open && stop) { stop(); stop = null; inline.innerHTML = ''; }
+GROUPS.forEach(([title, items]) => {
+  const gh = document.createElement('li');
+  gh.innerHTML = `<div class="ln grp"><div class="group">${title}</div></div>`;
+  projEl.appendChild(gh);
+  items.forEach(p => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="ln" data-proj="${p.id}">
+        <div><button class="proj-head" type="button" aria-expanded="false" aria-controls="body-${p.id}">
+          <span class="proj-name"><span class="caret" aria-hidden="true">›</span>${p.name}</span>
+          <span class="proj-meta">${p.meta}</span>
+        </button></div>
+      </div>
+      <div class="ln cont"><div class="proj-body" id="body-${p.id}"><div>
+        ${p.body}
+        ${p.preview ? `<div class="inline-preview" ${p.inlineAlways ? 'style="display:block"' : ''}></div>` : ''}
+        <div class="links">${p.links ? p.links.map(([t, u]) => `<a href="${u}">${t} <span aria-hidden="true">↗</span></a>`).join('') : '<span class="private">private repo</span>'}</div>
+      </div></div></div>`;
+    projEl.appendChild(li);
+    const btn = li.querySelector('.proj-head'), body = li.querySelector('.proj-body'), inline = li.querySelector('.inline-preview');
+    let stop = null;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      body.classList.toggle('open', open);
+      body.firstElementChild.inert = !open;
+      if (inline && open && !stop && getComputedStyle(inline).display !== 'none') stop = previews[p.preview](inline);
+      if (inline && !open && stop) { stop(); stop = null; inline.innerHTML = ''; }
+    });
+    body.firstElementChild.inert = true;
+    if (p.preview && !p.inlineAlways) {
+      const row = li.querySelector('.ln');
+      row.addEventListener('mouseenter', () => showPeek(p, row));
+      row.addEventListener('mouseleave', hidePeek);
+    }
   });
-  body.firstElementChild.inert = true;
-
-  // hover peek (wide screens with a mouse; hidden by CSS elsewhere)
-  if (!p.inlineAlways) {
-    const row = li.querySelector('.ln');
-    row.addEventListener('mouseenter', () => showPeek(p, row));
-    row.addEventListener('mouseleave', hidePeek);
-  }
 });
 
 const peek = $('#peek'), peekIn = $('#peek-in');
@@ -548,7 +660,7 @@ function showPeek(p, row) {
   if (getComputedStyle(peek).display === 'none') return;
   if (peekFor !== p.id) { peekStop?.(); peekIn.innerHTML = ''; peekStop = previews[p.preview](peekIn); peekFor = p.id; }
   const r = row.getBoundingClientRect(), main = $('main').getBoundingClientRect();
-  peek.style.left = `${main.right + 24}px`;
+  peek.style.left = `${Math.min(main.right + 24, innerWidth - peek.offsetWidth - 12)}px`;
   peek.style.top = `${Math.max(56, Math.min(innerHeight - peek.offsetHeight - 16, r.top - 20))}px`;
   peek.classList.add('show');
 }
@@ -560,16 +672,22 @@ const conf = [
   ['c', '# ~/.config/quinn/rig.toml'],
   ['kv', 'os', q('arch linux')],
   ['kv', 'machines', `<span class="p">[</span>${q('laptop')}<span class="p">, </span>${q('pc')}<span class="p">]</span>`],
-  ['kv', 'cpu', `${q('amd')}  <span class="c"># k10temp, going by the lcd code</span>`],
-  ['kv', 'gpu', q('amd')],
-  ['kv', 'ram', q('ddr5')],
-  ['kv', 'dotfiles', q('lua')],
+  ['kv', 'wm', `${q('hyprland')}  <span class="c"># lua config, on dusky</span>`],
+  ['kv', 'bar', q('waybar')],
+  ['kv', 'terminal', `<span class="p">[</span>${q('kitty')}<span class="p">, </span>${q('ghostty')}<span class="p">]</span>`],
+  ['kv', 'shell', `${q('zsh')}  <span class="c"># starship prompt</span>`],
+  ['kv', 'editor', `<span class="p">[</span>${q('nvim')}<span class="p">, </span>${q('code-oss')}<span class="p">]</span>`],
+  ['kv', 'launcher', q('rofi')],
+  ['kv', 'files', q('yazi')],
+  ['kv', 'colours', `${q('matugen')}  <span class="c"># from the wallpaper</span>`],
+  ['kv', 'themes', `<span class="p">[</span>${q('catppuccin mocha')}<span class="p">, </span>${q('ferris')}<span class="p">]</span>`],
+  ['kv', 'pc', `${q('amd cpu, amd gpu, ddr5')}`],
   ['kv', 'desk_lcd', `<span class="p">[</span><span class="nm">16</span><span class="p">, </span><span class="nm">2</span><span class="p">]</span>`],
-  ['kv', 'learning', q('rust')],
 ];
 const links = [
   ['kv', 'github', `<a href="https://github.com/Squandit">${q('github.com/Squandit')}</a>`],
   ['kv', 'control', `<a href="https://github.com/Squandit/better-meos/releases/latest">${q('installer')}</a>`],
+  ['kv', 'desk', `<a href="https://github.com/Squandit/coolclaudecode">${q('source')}</a>`],
   ['kv', 'this_page', `<a href="https://github.com/Squandit/squandit.github.io">${q('source')}</a>`],
 ];
 const pad = Math.max(...[...conf, ...links].filter(r => r[0] === 'kv').map(r => r[1].length));
