@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en" data-scheme="kanagawa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinn (squandit)</title>
+<meta name="description" content="Quinn, squandit on GitHub. Orienteering software, Rust experiments and two Arch machines.">
+<meta name="theme-color" content="#1F1F28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F1F28'/%3E%3Crect x='8' y='7' width='6' height='18' fill='%237E9CD8'/%3E%3Crect x='17' y='19' width='8' height='3' fill='%23E6C384'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
+<!--
+  Direction: a well-kept rice. The page behaves like the desktop and editor
+  of someone who runs Arch: a status bar with workspaces, an editor gutter with
+  vim-style relative line numbers, a config file for the hardware, and real
+  rice colourschemes the visitor can switch between (button, `t`, or :colo).
+
+  Never mistaken for: a generic dark "hacker" portfolio. So: no acid green on
+  black, no fake terminal typing, no matrix rain. The base is calm and the
+  colour comes from actual schemes people use.
+
+  Type: Martian Mono for the bar, gutter, config and name. Figtree for prose,
+  so it reads as a page and not a terminal dump.
+
+  Details (the small things): relative line numbers that follow the cursor,
+  cursorline highlight, workspace indicator that follows scroll, live clock,
+  hover previews built from each project's real behaviour (the LCD shows the
+  same characters as the Arduino code, desk tiles like its riced layout,
+  the usage meter warns at 80 and 95 like the real plugin), vim command line with :colo and :q.
+
+  Every scheme's text colours are checked to 4.5:1 or better against its
+  background. Where a scheme's own accent fails (Rose Pine Dawn's love/iris),
+  a darker tone of the same hue is used for text.
+-->
+<style>
+:root, [data-scheme="kanagawa"] {
+  --bg: #1F1F28; --bg2: #2A2A37; --line: #363646;
+  --fg: #DCD7BA; --muted: #9C9A8E;
+  --accent: #7E9CD8; --key: #7E9CD8; --str: #98BB6C; --num: #FFA066; --warm: #E6C384;
+  --sel: #2D4F67; --on-accent: #1F1F28;
+  --scheme-name: "kanagawa";
+  color-scheme: dark;
+}
+[data-scheme="gruvbox"] {
+  --bg: #282828; --bg2: #32302F; --line: #45403D;
+  --fg: #EBDBB2; --muted: #A89984;
+  --accent: #FE8019; --key: #83A598; --str: #B8BB26; --num: #D3869B; --warm: #FABD2F;
+  --sel: #504945; --on-accent: #282828;
+  color-scheme: dark;
+}
+[data-scheme="nord"] {
+  --bg: #2E3440; --bg2: #3B4252; --line: #434C5E;
+  --fg: #D8DEE9; --muted: #9AA5BC;
+  --accent: #88C0D0; --key: #81A1C1; --str: #A3BE8C; --num: #B48EAD; --warm: #EBCB8B;
+  --sel: #434C5E; --on-accent: #2E3440;
+  color-scheme: dark;
+}
+[data-scheme="rose-pine-dawn"] {
+  --bg: #FAF4ED; --bg2: #F2E9E1; --line: #DFDAD9;
+  --fg: #575279; --muted: #6E6A86;
+  --accent: #286983; --key: #286983; --str: #9C4A62; --num: #7A5F98; --warm: #A86A12;
+  --sel: #DFDAD9; --on-accent: #FAF4ED;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 "Figtree", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .45s ease, color .45s ease;
+}
+::selection { background: var(--sel); color: var(--fg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.mono { font-family: "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+p .mono { font-size: .82em; }
+@media (max-width: 560px) { .conf { font-size: 12px; } .conf span.c { display: none; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -80px; background: var(--accent); color: var(--on-accent); padding: 8px 12px; z-index: 20; }
+.skip:focus { top: 8px; }
+
+/* ---------- status bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 16px;
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font: 500 12px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%;
+  transition: background-color .45s ease, border-color .45s ease;
+}
+.ws { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.ws a {
+  display: flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 8px; border-radius: 4px;
+  text-decoration: none; color: var(--muted);
+  transition: background-color .18s ease, color .18s ease;
+}
+.ws a:hover { color: var(--fg); background: var(--bg2); }
+.ws a[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+.ws .n { font-weight: 700; }
+@media (max-width: 560px) { .ws .label { display: none; } .ws a { width: 26px; justify-content: center; padding: 0; } }
+
+.right { display: flex; align-items: center; gap: 4px; }
+.scheme {
+  display: flex; align-items: center; gap: 8px;
+  height: 26px; padding: 0 8px; border: 0; border-radius: 4px; cursor: pointer;
+  background: transparent; color: var(--fg); font: inherit;
+  transition: background-color .18s ease;
+}
+.scheme:hover { background: var(--bg2); }
+.dots { display: inline-flex; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; margin-left: -2px; box-shadow: 0 0 0 1.5px var(--bg); transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.dots i:nth-child(1) { background: var(--accent); }
+.dots i:nth-child(2) { background: var(--str); }
+.dots i:nth-child(3) { background: var(--num); }
+.dots i:nth-child(4) { background: var(--warm); }
+.scheme:hover .dots i:nth-child(1) { transform: translateX(-3px); }
+.scheme:hover .dots i:nth-child(2) { transform: translateX(-1px); }
+.scheme:hover .dots i:nth-child(3) { transform: translateX(1px); }
+.scheme:hover .dots i:nth-child(4) { transform: translateX(3px); }
+.clock { padding: 0 8px; color: var(--fg); }
+.clock .colon { animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+@media (max-width: 400px) { .scheme .name { display: none; } }
+
+/* ---------- editor column ---------- */
+main { max-width: 720px; margin: 0 auto; padding: 48px 16px 0 0; }
+@media (max-width: 560px) { main { padding-top: 32px; padding-right: 16px; } }
+
+.ln {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr);
+  position: relative;
+}
+.ln::before {
+  content: attr(data-g);
+  font: 400 12px/inherit "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%;
+  color: var(--muted); opacity: .7;
+  text-align: right; padding-right: 18px; padding-top: var(--gutter-top, .3em);
+  user-select: none;
+  transition: color .18s ease, opacity .18s ease;
+}
+.ln.cont::before { content: ""; }
+.ln::after {
+  content: ""; position: absolute; inset: 0 -12px 0 0; z-index: -1;
+  background: var(--bg2); border-radius: 4px; opacity: 0;
+  transition: opacity .18s ease;
+}
+.ln.cur::after { opacity: 1; }
+.ln.cur::before { color: var(--warm); opacity: 1; }
+@media (max-width: 560px) {
+  .ln { grid-template-columns: 36px minmax(0, 1fr); }
+  .ln::before { padding-right: 12px; }
+}
+
+section { margin-bottom: 56px; }
+.blank { height: 1.6em; }
+
+h1 {
+  margin: 0; font-family: "Martian Mono", ui-monospace, monospace;
+  font-weight: 800; font-stretch: 112.5%; font-size: clamp(44px, 10vw, 76px);
+  line-height: 1; letter-spacing: -0.04em;
+}
+.ln.h1row { --gutter-top: 1.9em; }
+.handle { color: var(--muted); margin-top: 8px; font-size: 14px; }
+.handle a { text-decoration: none; }
+.handle a:hover { color: var(--fg); }
+.bio { font-size: 18px; line-height: 1.55; max-width: 34em; text-wrap: pretty; margin: 0; }
+.bio + .bio { margin-top: 0; }
+
+h2 {
+  margin: 0; font: 600 13px/1.6 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%;
+  color: var(--muted);
+}
+h2 b { color: var(--accent); font-weight: 700; }
+
+/* ---------- projects ---------- */
+.proj { list-style: none; margin: 0; padding: 0; }
+.proj-head {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 6px 0;
+}
+.proj-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.proj-name { font-size: 18px; font-weight: 600; display: inline-flex; align-items: baseline; gap: 10px; }
+.proj-name .caret {
+  font: 600 13px/1 "Martian Mono", ui-monospace, monospace; color: var(--accent);
+  display: inline-block; transition: transform .25s cubic-bezier(.16,1,.3,1);
+}
+.proj-head[aria-expanded="true"] .caret { transform: rotate(90deg); }
+.proj-meta { font: 400 12px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; color: var(--muted); white-space: nowrap; }
+.proj-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .32s cubic-bezier(.16,1,.3,1);
+}
+.proj-body > div { overflow: hidden; }
+.proj-body.open { grid-template-rows: 1fr; }
+.proj-body p { margin: 4px 0 10px; max-width: 34em; color: var(--fg); text-wrap: pretty; }
+.proj-body .links { display: flex; gap: 16px; margin: 12px 0 20px; font: 500 13px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.proj-body .links a { text-decoration: none; color: var(--accent); }
+.proj-body .links a span { display: inline-block; transition: transform .18s ease; }
+.proj-body .links a:hover span { transform: translate(2px, -2px); }
+.proj-body .private { color: var(--muted); }
+.inline-preview { margin: 16px 0 4px; }
+@media (min-width: 1180px) and (pointer: fine) { .inline-preview { display: none; } }
+
+/* floating preview, wide screens with a mouse */
+.peek {
+  position: fixed; z-index: 5; pointer-events: none;
+  opacity: 0; transform: translateY(6px) scale(.98);
+  transition: opacity .2s ease, transform .25s cubic-bezier(.16,1,.3,1);
+}
+.peek.show { opacity: 1; transform: none; }
+.peek .frame { position: relative; padding: 14px; }
+.peek .frame::before, .peek .frame::after, .peek .c3, .peek .c4 {
+  content: ""; position: absolute; width: 12px; height: 12px; border: 2px solid var(--warm);
+  transition: inset .3s cubic-bezier(.16,1,.3,1);
+}
+.peek .frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.peek .frame::after { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.peek .c3 { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.peek .c4 { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.peek:not(.show) .frame::before { top: 8px; left: 8px; }
+.peek:not(.show) .frame::after { top: 8px; right: 8px; }
+.peek:not(.show) .c3 { bottom: 8px; left: 8px; }
+.peek:not(.show) .c4 { bottom: 8px; right: 8px; }
+@media not ((min-width: 1180px) and (pointer: fine)) { .peek { display: none; } }
+
+/* preview: results board */
+.board { width: 300px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font: 400 12px/1.7 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.board .t { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 4px; }
+.board .r { display: grid; grid-template-columns: 2ch 1fr auto; gap: 8px; }
+.board .r.new { animation: slot .6s cubic-bezier(.16,1,.3,1); }
+.board .r.new .tm { color: var(--str); }
+@keyframes slot { from { opacity: 0; transform: translateY(-6px); } }
+
+/* preview: lcd */
+.lcd {
+  display: inline-block; padding: 14px 16px; border-radius: 6px;
+  background: #2B4A1F; box-shadow: inset 0 0 0 2px #1C3313, 0 0 0 6px #1a1a1a;
+}
+.lcd .scr { background: #9FBF3B; padding: 8px 10px; border-radius: 2px; box-shadow: inset 0 0 12px rgba(30,50,10,.35); }
+.lcd .row { display: grid; grid-template-columns: repeat(16, 13px); gap: 2px; }
+.lcd .row + .row { margin-top: 3px; }
+.lcd .cell { height: 20px; display: grid; place-items: center; font: 600 15px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 75%; color: #1D2A0C; background: rgba(29,42,12,.06); }
+
+
+/* preview: running predictor */
+.pred { font: 400 13px/1.8 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.pred label { color: var(--muted); }
+.pred input {
+  width: 8ch; margin: 0 6px; padding: 2px 6px;
+  font: inherit; color: var(--fg); background: var(--bg2);
+  border: 1px solid var(--line); border-radius: 4px;
+}
+.pred input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pred table { border-collapse: collapse; margin-top: 8px; }
+.pred td { padding: 0 24px 0 0; }
+.pred td:first-child { color: var(--muted); }
+.pred .pace { color: var(--muted); }
+.pred .err { color: var(--num); }
+.peek .pred { width: 320px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+
+
+/* group headings */
+.group { font: 400 12px/1.6 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; color: var(--muted); padding-top: 14px; }
+.ln.grp { --gutter-top: 1.45em; }
+.ln.grp::before { padding-top: 15px; }
+#proj > li:first-child .group { padding-top: 4px; }
+#proj > li:first-child .ln.grp::before { padding-top: 5px; }
+
+/* preview: pipeline */
+.pipe { margin: 0; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.55 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; color: var(--fg); overflow-x: auto; }
+.pipe .hl { color: var(--muted); transition: color .25s ease; }
+.pipe .hl.on { color: var(--str); }
+
+/* preview: desk riced */
+.desk { width: 320px; padding: 6px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 500 10px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.dbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 8px; color: var(--muted); }
+.dbar b { color: var(--accent); }
+.meters { display: flex; gap: 10px; }
+.meters span { display: flex; align-items: center; gap: 4px; }
+.meters i { display: block; width: 36px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--warm) calc(var(--v) * 100%), var(--line) 0); }
+.tiles { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5px; height: 130px; }
+.tiles .col { display: grid; grid-template-rows: 1.4fr 1fr; gap: 5px; }
+.win { border: 1.5px solid var(--line); border-radius: 4px; padding: 6px; color: var(--muted); transition: border-color .25s ease, color .25s ease; overflow: hidden; }
+.win.focus { border-color: var(--accent); color: var(--fg); }
+.win p { height: 4px; margin: 6px 0 0; border-radius: 2px; background: var(--line); }
+.win p.short { width: 55%; }
+
+/* preview: usage meter */
+.usage { width: 300px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; }
+.usage .u { display: grid; grid-template-columns: 7ch 1fr 4ch; align-items: center; gap: 10px; margin-bottom: 10px; }
+.usage .bar { position: relative; height: 8px; border-radius: 3px; background: var(--line); }
+.usage .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--accent); transition: width .5s cubic-bezier(.16,1,.3,1), background-color .25s ease; }
+.usage .bar s { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.usage .u.warn .bar i { background: var(--num); }
+.usage .pct { text-align: right; }
+.usage .note { color: var(--muted); font-size: 11px; }
+
+/* preview: themes */
+.themes { display: flex; gap: 10px; }
+.th { width: 150px; padding: 6px; border-radius: 6px; background: var(--tb); color: var(--tf); font: 500 10px/1 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; box-shadow: 0 0 0 1px var(--line); }
+.tbar { display: flex; align-items: center; gap: 4px; padding: 2px 2px 7px; }
+.tbar i { width: 6px; height: 6px; border-radius: 50%; }
+.tbar span { margin-left: auto; opacity: .8; }
+.tw { height: 64px; border: 1.5px solid; border-radius: 4px; padding: 7px; }
+.tw code { font: inherit; }
+
+/* ---------- config ---------- */
+.conf { font: 400 14px/1.6 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%; white-space: pre-wrap; word-break: break-word; }
+.ln.confrow::before { padding-top: .15em; }
+.k { color: var(--key); }
+.s { color: var(--str); }
+.nm { color: var(--num); }
+.c { color: var(--muted); font-style: italic; }
+.p { color: var(--muted); }
+.conf a { text-decoration: none; }
+.conf a:hover .s { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- footer + cmdline ---------- */
+footer { max-width: 720px; margin: 24px auto 0; padding: 24px 16px 96px 48px; color: var(--muted); font-size: 13px; }
+footer kbd { font: 500 11px/1 "Martian Mono", ui-monospace, monospace; padding: 2px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; color: var(--fg); }
+footer p { margin: 0 0 6px; }
+@media (hover: none) { footer .keys { display: none; } }
+
+.cmd {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+  display: flex; align-items: center; gap: 0;
+  padding: 6px 16px; background: var(--bg2); border-top: 1px solid var(--line);
+  font: 400 14px/1.4 "Martian Mono", ui-monospace, monospace; font-stretch: 87.5%;
+  transform: translateY(100%); visibility: hidden;
+  transition: transform .2s cubic-bezier(.16,1,.3,1), visibility 0s .2s;
+}
+.cmd.show { transform: none; visibility: visible; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+.cmd input { all: unset; flex: 1; color: var(--fg); caret-color: var(--warm); }
+.cmd.has-msg input, .cmd.has-msg .prompt { display: none; }
+.cmd .msg { color: var(--fg); }
+.cmd .msg.err { color: var(--num); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+
+<header class="bar">
+  <nav aria-label="Workspaces">
+    <ul class="ws">
+      <li><a href="#home" data-ws="home"><span class="n">1</span><span class="label">home</span></a></li>
+      <li><a href="#work" data-ws="work"><span class="n">2</span><span class="label">work</span></a></li>
+      <li><a href="#rig" data-ws="rig"><span class="n">3</span><span class="label">rig</span></a></li>
+      <li><a href="#elsewhere" data-ws="elsewhere"><span class="n">4</span><span class="label">elsewhere</span></a></li>
+    </ul>
+  </nav>
+  <div class="right">
+    <button class="scheme" id="scheme" type="button" aria-label="Change colourscheme">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="name" id="scheme-name">kanagawa</span>
+    </button>
+    <time class="clock" id="clock" aria-label="Current time">--<span class="colon">:</span>--</time>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" data-ws="home" aria-label="Home">
+    <div class="ln h1row"><div><h1>Quinn</h1></div></div>
+    <div class="ln"><div class="handle mono"><a href="https://github.com/Squandit">squandit</a> on most things</div></div>
+    <div class="ln cont blank" aria-hidden="true"></div>
+    <div class="ln"><p class="bio">I make tools for things I already do: orienteering, running, and keeping two Arch machines exactly how I like them.</p></div>
+    <div class="ln"><p class="bio">Right now that means event software for orienteering clubs, a web UI for Claude Code, and learning Rust the slow way.</p></div>
+  </section>
+
+  <section id="work" data-ws="work" aria-labelledby="work-h">
+    <div class="ln"><h2 id="work-h"><b>2</b> work</h2></div>
+    <ul class="proj" id="proj"></ul>
+  </section>
+
+  <section id="rig" data-ws="rig" aria-labelledby="rig-h">
+    <div class="ln"><h2 id="rig-h"><b>3</b> rig</h2></div>
+    <div class="conf" id="conf"></div>
+  </section>
+
+  <section id="elsewhere" data-ws="elsewhere" aria-labelledby="else-h">
+    <div class="ln"><h2 id="else-h"><b>4</b> elsewhere</h2></div>
+    <div class="conf" id="links"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> workspaces, <kbd>j</kbd> <kbd>k</kbd> move, <kbd>t</kbd> next scheme, <kbd>:</kbd> for the rest</p>
+  <p>Colourschemes by their authors: Kanagawa (rebelot), Gruvbox (morhetz), Nord (Arctic Ice Studio), Rosé Pine.</p>
+</footer>
+
+<div class="peek" id="peek" aria-hidden="true"><div class="frame"><span class="c3"></span><span class="c4"></span><div id="peek-in"></div></div></div>
+
+<form class="cmd" id="cmd" autocomplete="off" aria-label="Command line">
+  <span class="prompt" aria-hidden="true">:</span><input id="cmd-in" aria-label="Command" spellcheck="false">
+  <span class="msg" id="cmd-msg" role="status" aria-live="polite"></span>
+</form>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- colourschemes ---------- */
+const SCHEMES = ['kanagawa', 'gruvbox', 'nord', 'rose-pine-dawn'];
+const LABEL = { 'kanagawa': 'kanagawa', 'gruvbox': 'gruvbox', 'nord': 'nord', 'rose-pine-dawn': 'rosé pine dawn' };
+function store(k, v) { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); return v; } catch { return null; } }
+function applyScheme(name) {
+  document.documentElement.dataset.scheme = name;
+  $('#scheme-name').textContent = LABEL[name];
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  store('scheme', name);
+}
+function setScheme(name, origin) {
+  if (!SCHEMES.includes(name)) return false;
+  if (!document.startViewTransition || reduce) { applyScheme(name); return true; }
+  const r = origin?.getBoundingClientRect?.();
+  const x = r ? r.left + r.width / 2 : innerWidth / 2, y = r ? r.top + r.height / 2 : 0;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => applyScheme(name)).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' });
+  });
+  return true;
+}
+const nextScheme = o => setScheme(SCHEMES[(SCHEMES.indexOf(document.documentElement.dataset.scheme) + 1) % SCHEMES.length], o);
+applyScheme(store('scheme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'rose-pine-dawn' : 'kanagawa'));
+$('#scheme').addEventListener('click', e => nextScheme(e.currentTarget));
+
+/* ---------- clock ---------- */
+function tick() {
+  const d = new Date();
+  $('#clock').innerHTML = `${String(d.getHours()).padStart(2, '0')}<span class="colon">:</span>${String(d.getMinutes()).padStart(2, '0')}`;
+  $('#clock').setAttribute('datetime', d.toISOString());
+}
+tick(); setInterval(tick, 10e3);
+
+/* ---------- projects ---------- */
+const GROUPS = [
+  ['orienteering and running', [
+    {
+      id: 'meos', name: 'better-meos', meta: 'python',
+      body: `<p>Orienteering event software for club events and championships, now called Control. It runs on one Windows laptop at the finish: SportIdent cards download at the desk, split slips print straight away, and runners get live results on their phones over the finish WiFi.</p>
+             <p>Started as a friendlier alternative to MeOS. On v1.3.0 now: about 13,700 lines of Python, with a stress suite that runs a 2,000-runner event against the real app.</p>`,
+      links: [['source', 'https://github.com/Squandit/better-meos'], ['installer', 'https://github.com/Squandit/better-meos/releases/latest']],
+      preview: 'board',
+    },
+    {
+      id: 'otrack', name: 'orienteering-tracker', meta: 'react, python',
+      body: `<p>My Garmin runs on a dashboard I can open on my phone. A Python script on my PC pulls from Garmin Connect every morning (Garmin blocks cloud IPs, so it can't run anywhere else), pushes it to a Netlify site, and the same site writes a short markdown brief for my daily Claude automation.</p>`,
+      preview: 'pipe',
+    },
+    {
+      id: 'running', name: 'running_app', meta: 'rust',
+      body: `<p>A run log for the terminal. Runs go into SQLite, it keeps my PBs, and it predicts race times with Riegel's formula: T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup>. Try it on yours.</p>`,
+      preview: 'pred', inlineAlways: true,
+    },
+  ]],
+  ['claude code', [
+    {
+      id: 'desk', name: 'desk', meta: 'node, v0.8.0',
+      body: `<p>A local web UI for Claude Code. Several sessions side by side, permission prompts as allow and deny cards, and my plan's 5-hour and weekly usage always on screen. It drives the <span class="mono">claude</span> CLI, so every session can be resumed in the terminal and the other way round.</p>
+             <p>Auto route has Haiku read each message and send it to the cheapest model that can handle it, for about a fifth of a cent. Crew mode has Opus plan a job and hand each task to the cheapest helper, moving failed tasks up a level. And there's a riced layout: every session is a window, tiled like Hyprland, with a waybar on top and a <span class="mono">desk.conf</span> you edit live.</p>`,
+      links: [['source', 'https://github.com/Squandit/coolclaudecode']],
+      preview: 'desk',
+    },
+    {
+      id: 'mods', name: 'claude-mods', meta: 'typescript',
+      body: `<p>My Claude Code plugins, as a private marketplace. A docked usage meter with 5-hour and weekly bars that warns at 80 and 95 percent, a list of every file Claude edited this session, and a system pane with live CPU and GPU graphs, temps and top processes.</p>`,
+      preview: 'usage',
+    },
+  ]],
+  ['the desk', [
+    {
+      id: 'dots', name: 'linux-dotfiles', meta: 'lua',
+      body: `<p>My Arch and Hyprland rice, on top of Dusky, with the Hyprland config in Lua. Two themes on two branches: Catppuccin Mocha, and a Ferris one in warm brown and crab orange. Matugen pulls the colours for GTK, rofi, mako and the window borders out of the wallpaper.</p>`,
+      preview: 'themes',
+    },
+    {
+      id: 'lcd', name: 'cool-green-displays', meta: 'rust, arduino',
+      body: `<p>My PC's CPU and RAM load, plus CPU, GPU and RAM temperatures, on a 16×2 character LCD on the desk. Rust reads the sensors once a second and sends a packed struct over serial to an Arduino, which draws it.</p>
+             <p>The little graphs are the last five seconds, drawn with <span class="mono">_ o x #</span> for under 25, 50, 75 and over 75 percent.</p>`,
+      preview: 'lcd',
+    },
+    {
+      id: 'vsc', name: 'vsc-rice', meta: 'shell',
+      body: `<p>My VS Code setup in one script: Tokyo Night, Catppuccin icons, JetBrainsMono Nerd Font, minimap off, smooth cursor. Backs up your old settings before it touches anything.</p>`,
+      links: [['source', 'https://github.com/Squandit/vsc-rice']],
+    },
+  ]],
+  ['school', [
+    {
+      id: 'study', name: 'study', meta: 'react, workers',
+      body: `<p>Homework and due dates, notes, a study timer and marks, in one app on my phone. Same design system as my orienteering tracker with a different palette, running on Cloudflare Workers with D1 underneath.</p>`,
+    },
+    {
+      id: 'habits', name: 'habit-tracker-web', meta: 'python, flask',
+      body: `<p>A habit tracker with two front ends over one SQLite database: a command line tool, and a Flask app with a web page. The one I built to learn SQLite.</p>`,
+      links: [['source', 'https://github.com/Squandit/habit-tracker-web']],
+    },
+  ]],
+];
+
+const previews = {
+  board(el) {
+    const names = [['Ines Varga', 1004], ['Tom Ashby', 1047], ['Ruth Okafor', 1112], ['Sam Ellery', 1180], ['Jonah Reil', 1231]];
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    el.innerHTML = `<div class="board"><div class="t"><span>M21E sprint</span><span>live</span></div><div class="rows"></div></div>`;
+    const rows = el.querySelector('.rows');
+    let shown = 3, timer;
+    const draw = fresh => {
+      const list = names.slice(0, shown).sort((a, b) => a[1] - b[1]);
+      rows.innerHTML = list.map((r, i) => `<div class="r${r === fresh ? ' new' : ''}"><span>${i + 1}</span><span>${r[0]}</span><span class="tm">${fmt(r[1])}</span></div>`).join('');
+    };
+    draw();
+    const step = () => { shown = shown >= names.length ? 3 : shown + 1; draw(shown === 3 ? null : names[shown - 1]); };
+    if (!reduce) timer = setInterval(step, 1600);
+    return () => clearInterval(timer);
+  },
+  lcd(el) {
+    el.innerHTML = `<div class="lcd" role="img" aria-label="16 by 2 LCD showing CPU and RAM stats"><div class="scr"><div class="row"></div><div class="row"></div></div></div>`;
+    const rowsEl = el.querySelectorAll('.row');
+    rowsEl.forEach(r => r.innerHTML = '<span class="cell"></span>'.repeat(16));
+    let cpu = 18, ram = 41, ct = 52.5, gt = 47, rt = 39, page = 0, t = 0;
+    const gC = [], gR = [];
+    const bar = v => v > 75 ? '#' : v > 50 ? 'x' : v > 25 ? 'o' : '_';
+    const put = (row, str) => [...str.padEnd(16).slice(0, 16)].forEach((ch, i) => rowsEl[row].children[i].textContent = ch);
+    const frame = () => {
+      cpu = Math.max(2, Math.min(98, cpu + (Math.random() - .45) * 22));
+      ram = Math.max(30, Math.min(80, ram + (Math.random() - .5) * 4));
+      ct = 48 + cpu * .3; gt = 44 + Math.random() * 6; rt = 38 + Math.random() * 2;
+      gC.push(bar(cpu)); gR.push(bar(ram)); if (gC.length > 5) { gC.shift(); gR.shift(); }
+      const g1 = gC.join('').padStart(5, '_'), g2 = gR.join('').padStart(5, '_');
+      if (++t % 4 === 0) page ^= 1;
+      if (page === 0) {
+        put(0, `CPU:${cpu < 10 ? '  ' : ' '}${cpu.toFixed(1)}% ${g1}`);
+        put(1, `RAM: ${ram.toFixed(1)}% ${g2}`);
+      } else {
+        put(0, `CPU: ${ct.toFixed(1)}° ${g1}`);
+        put(1, `GPU: ${gt.toFixed(1)}° RAM${Math.round(rt)}`);
+      }
+    };
+    frame();
+    const timer = reduce ? 0 : setInterval(frame, 1000);
+    return () => clearInterval(timer);
+  },
+  pipe(el) {
+    el.innerHTML = `<pre class="pipe" aria-label="Garmin watch to Garmin Connect, synced by a script on my PC each morning to a Netlify site, which serves a phone dashboard and a brief for Claude">Garmin watch → Garmin Connect
+        │  sync.py, every morning
+        ▼
+  Netlify site ─ /api/ingest ─▶ blobs
+        │
+        ├─ dashboard   <span class="hl">phone</span>
+        └─ summary.md  <span class="hl">claude</span></pre>`;
+    const hls = el.querySelectorAll('.hl'); let i = 0, t;
+    if (!reduce) t = setInterval(() => { hls.forEach((h, k) => h.classList.toggle('on', k === i % 2)); i++; }, 900);
+    return () => clearInterval(t);
+  },
+  desk(el) {
+    el.innerHTML = `<div class="desk" role="img" aria-label="desk in riced layout: a bar with workspaces and usage meters over three tiled session windows">
+      <div class="dbar"><span><b>1</b> 2 3</span><span class="meters"><span>5h <i style="--v:.42"></i></span><span>wk <i style="--v:.68"></i></span></span></div>
+      <div class="tiles"><div class="win a"><span>control</span><p></p><p></p><p class="short"></p></div><div class="col"><div class="win b"><span>study</span><p></p><p class="short"></p></div><div class="win c"><span>dotfiles</span><p class="short"></p></div></div></div></div>`;
+    const wins = el.querySelectorAll('.win'); let i = 0, t;
+    if (!reduce) t = setInterval(() => { wins.forEach((w, k) => w.classList.toggle('focus', k === i % 3)); i++; }, 1100);
+    wins[0].classList.add('focus');
+    return () => clearInterval(t);
+  },
+  usage(el) {
+    el.innerHTML = `<div class="usage"><div class="u"><span>5-hour</span><b class="bar"><i></i><s style="left:80%"></s><s style="left:95%"></s></b><span class="pct"></span></div>
+      <div class="u"><span>weekly</span><b class="bar"><i></i><s style="left:80%"></s><s style="left:95%"></s></b><span class="pct"></span></div><div class="note"></div></div>`;
+    const bars = el.querySelectorAll('.u'), note = el.querySelector('.note');
+    let v = [38, 71], t;
+    const draw = () => {
+      bars.forEach((b, k) => { b.querySelector('i').style.width = v[k] + '%'; b.querySelector('.pct').textContent = Math.round(v[k]) + '%'; b.classList.toggle('warn', v[k] >= 80); });
+      note.textContent = v[1] >= 80 ? 'weekly at 80%: slow down' : 'resets Mon 09:00';
+    };
+    draw();
+    if (!reduce) t = setInterval(() => { v = [v[0] + 7 > 100 ? 12 : v[0] + 7, v[1] >= 86 ? 71 : v[1] + 3]; draw(); }, 900);
+    return () => clearInterval(t);
+  },
+  themes(el) {
+    const win = (name, bg, fg, a, b, c) => `<div class="th" style="--tb:${bg};--tf:${fg}"><div class="tbar"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i><span>${name}</span></div><div class="tw" style="border-color:${a}"><code><span style="color:${a}">❯</span> fastfetch</code></div></div>`;
+    el.innerHTML = `<div class="themes">${win('main', '#1E1E2E', '#CDD6F4', '#CBA6F7', '#89B4FA', '#F38BA8')}${win('ferris', '#2A1D18', '#F2E1D9', '#F05C49', '#FF8A5C', '#F6C177')}</div>`;
+    return () => {};
+  },
+  pred(el) {
+    const id = 'p' + Math.random().toString(36).slice(2, 7);
+    el.innerHTML = `<div class="pred"><label for="${id}">5 km in</label><input id="${id}" value="22:30" inputmode="numeric" aria-describedby="${id}-o"><span class="pace" aria-hidden="true">mm:ss</span>
+      <table id="${id}-o" aria-live="polite"></table></div>`;
+    const inp = el.querySelector('input'), out = el.querySelector('table');
+    const parse = s => { const p = s.trim().split(':').map(Number); if (p.some(isNaN) || p.length < 2 || p.length > 3) return null; return p.reduce((a, b) => a * 60 + b, 0); };
+    const fmt = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? `${h}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(x).padStart(2, '0')}`; };
+    const calc = () => {
+      const t = parse(inp.value);
+      if (!t || t < 600 || t > 5400) { out.innerHTML = `<tr><td class="err" colspan="3">Try something like 22:30</td></tr>`; return; }
+      out.innerHTML = [['10 km', 10000], ['half', 21097.5], ['marathon', 42195]].map(([n, d]) => {
+        const p = t * Math.pow(d / 5000, 1.06);
+        return `<tr><td>${n}</td><td>${fmt(p)}</td><td class="pace">${fmt(p / d * 1000)}/km</td></tr>`;
+      }).join('');
+    };
+    inp.addEventListener('input', calc); calc();
+    return () => {};
+  },
+};
+
+const projEl = $('#proj');
+GROUPS.forEach(([title, items]) => {
+  const gh = document.createElement('li');
+  gh.innerHTML = `<div class="ln grp"><div class="group">${title}</div></div>`;
+  projEl.appendChild(gh);
+  items.forEach(p => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="ln" data-proj="${p.id}">
+        <div><button class="proj-head" type="button" aria-expanded="false" aria-controls="body-${p.id}">
+          <span class="proj-name"><span class="caret" aria-hidden="true">›</span>${p.name}</span>
+          <span class="proj-meta">${p.meta}</span>
+        </button></div>
+      </div>
+      <div class="ln cont"><div class="proj-body" id="body-${p.id}"><div>
+        ${p.body}
+        ${p.preview ? `<div class="inline-preview" ${p.inlineAlways ? 'style="display:block"' : ''}></div>` : ''}
+        <div class="links">${p.links ? p.links.map(([t, u]) => `<a href="${u}">${t} <span aria-hidden="true">↗</span></a>`).join('') : '<span class="private">private repo</span>'}</div>
+      </div></div></div>`;
+    projEl.appendChild(li);
+    const btn = li.querySelector('.proj-head'), body = li.querySelector('.proj-body'), inline = li.querySelector('.inline-preview');
+    let stop = null;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      body.classList.toggle('open', open);
+      body.firstElementChild.inert = !open;
+      if (inline && open && !stop && getComputedStyle(inline).display !== 'none') stop = previews[p.preview](inline);
+      if (inline && !open && stop) { stop(); stop = null; inline.innerHTML = ''; }
+    });
+    body.firstElementChild.inert = true;
+    if (p.preview && !p.inlineAlways) {
+      const row = li.querySelector('.ln');
+      row.addEventListener('mouseenter', () => showPeek(p, row));
+      row.addEventListener('mouseleave', hidePeek);
+    }
+  });
+});
+
+const peek = $('#peek'), peekIn = $('#peek-in');
+let peekStop = null, peekFor = null;
+function showPeek(p, row) {
+  if (getComputedStyle(peek).display === 'none') return;
+  if (peekFor !== p.id) { peekStop?.(); peekIn.innerHTML = ''; peekStop = previews[p.preview](peekIn); peekFor = p.id; }
+  const r = row.getBoundingClientRect(), main = $('main').getBoundingClientRect();
+  peek.style.left = `${Math.min(main.right + 24, innerWidth - peek.offsetWidth - 12)}px`;
+  peek.style.top = `${Math.max(56, Math.min(innerHeight - peek.offsetHeight - 16, r.top - 20))}px`;
+  peek.classList.add('show');
+}
+function hidePeek() { peek.classList.remove('show'); }
+
+/* ---------- config files ---------- */
+const q = s => `<span class="s">"${s}"</span>`;
+const conf = [
+  ['c', '# ~/.config/quinn/rig.toml'],
+  ['kv', 'os', q('arch linux')],
+  ['kv', 'machines', `<span class="p">[</span>${q('laptop')}<span class="p">, </span>${q('pc')}<span class="p">]</span>`],
+  ['kv', 'wm', `${q('hyprland')}  <span class="c"># lua config, on dusky</span>`],
+  ['kv', 'bar', q('waybar')],
+  ['kv', 'terminal', `<span class="p">[</span>${q('kitty')}<span class="p">, </span>${q('ghostty')}<span class="p">]</span>`],
+  ['kv', 'shell', `${q('zsh')}  <span class="c"># starship prompt</span>`],
+  ['kv', 'editor', `<span class="p">[</span>${q('nvim')}<span class="p">, </span>${q('code-oss')}<span class="p">]</span>`],
+  ['kv', 'launcher', q('rofi')],
+  ['kv', 'files', q('yazi')],
+  ['kv', 'colours', `${q('matugen')}  <span class="c"># from the wallpaper</span>`],
+  ['kv', 'themes', `<span class="p">[</span>${q('catppuccin mocha')}<span class="p">, </span>${q('ferris')}<span class="p">]</span>`],
+  ['kv', 'pc', `${q('amd cpu, amd gpu, ddr5')}`],
+  ['kv', 'desk_lcd', `<span class="p">[</span><span class="nm">16</span><span class="p">, </span><span class="nm">2</span><span class="p">]</span>`],
+];
+const links = [
+  ['kv', 'github', `<a href="https://github.com/Squandit">${q('github.com/Squandit')}</a>`],
+  ['kv', 'control', `<a href="https://github.com/Squandit/better-meos/releases/latest">${q('installer')}</a>`],
+  ['kv', 'desk', `<a href="https://github.com/Squandit/coolclaudecode">${q('source')}</a>`],
+  ['kv', 'this_page', `<a href="https://github.com/Squandit/squandit.github.io">${q('source')}</a>`],
+];
+const pad = Math.max(...[...conf, ...links].filter(r => r[0] === 'kv').map(r => r[1].length));
+function renderConf(el, rows) {
+  el.innerHTML = rows.map(r => r[0] === 'c'
+    ? `<div class="ln confrow"><div class="c">${r[1]}</div></div>`
+    : `<div class="ln confrow"><div><span class="k">${r[1]}</span>${' '.repeat(pad - r[1].length)} <span class="p">=</span> ${r[2]}</div></div>`).join('');
+}
+renderConf($('#conf'), conf);
+renderConf($('#links'), links);
+
+/* ---------- gutter: relative line numbers like `set nu rnu` ---------- */
+const lines = [...document.querySelectorAll('main .ln:not(.cont)')];
+let cur = -1;
+function numberLines() {
+  lines.forEach((l, i) => {
+    l.dataset.g = cur < 0 ? i + 1 : i === cur ? i + 1 : Math.abs(i - cur);
+    l.classList.toggle('cur', i === cur);
+  });
+}
+function setCur(i) { cur = i; numberLines(); }
+lines.forEach((l, i) => {
+  l.addEventListener('mouseenter', () => setCur(i));
+  l.addEventListener('focusin', () => setCur(i));
+});
+$('main').addEventListener('mouseleave', () => setCur(-1));
+numberLines();
+
+/* ---------- workspaces follow scroll ---------- */
+const wsLinks = [...document.querySelectorAll('.ws a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) wsLinks.forEach(a => a.setAttribute('aria-current', String(a.dataset.ws === e.target.dataset.ws)));
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section[data-ws]').forEach(s => io.observe(s));
+wsLinks[0].setAttribute('aria-current', 'true');
+
+/* ---------- keys + vim command line ---------- */
+const cmd = $('#cmd'), cmdIn = $('#cmd-in'), cmdMsg = $('#cmd-msg');
+let msgTimer;
+function openCmd() { clearTimeout(msgTimer); cmd.classList.remove('has-msg'); cmd.classList.add('show'); cmdMsg.textContent = ''; cmdIn.value = ''; cmdIn.focus(); }
+function closeCmd(msg, err) {
+  cmdIn.blur(); cmd.classList.toggle('has-msg', !!msg);
+  if (msg) {
+    cmdMsg.textContent = msg; cmdMsg.classList.toggle('err', !!err);
+    clearTimeout(msgTimer); msgTimer = setTimeout(() => cmd.classList.remove('show'), 2800);
+  } else cmd.classList.remove('show');
+}
+cmd.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = cmdIn.value.trim();
+  const [c, arg] = v.split(/\s+/);
+  if (!v) return closeCmd();
+  if (/^(q|q!|qa|wq|x|quit)$/.test(c)) return closeCmd('nice try. the tab stays open.');
+  if (/^colo(rscheme)?$/.test(c)) {
+    if (!arg) return closeCmd(`${document.documentElement.dataset.scheme}   (try: ${SCHEMES.join(', ')})`);
+    return setScheme(arg) ? closeCmd(`colorscheme ${arg}`) : closeCmd(`E185: Cannot find color scheme '${arg}'`, true);
+  }
+  if (/^(h|help)$/.test(c)) return closeCmd(':colo <name>, :q, and 1 to 4 / j k / t outside this line');
+  if (/^\d+$/.test(c)) { const l = lines[+c - 1]; if (l) { l.scrollIntoView({ block: 'center' }); setCur(+c - 1); return closeCmd(); } }
+  closeCmd(`E492: Not an editor command: ${v}`, true);
+});
+cmdIn.addEventListener('keydown', e => { if (e.key === 'Escape') closeCmd(); });
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  if (t.matches('input, textarea, [contenteditable]')) return;
+  if (e.key === ':') { e.preventDefault(); openCmd(); return; }
+  if (e.key === 't') { nextScheme($('#scheme')); return; }
+  if (/^[1-4]$/.test(e.key)) { const a = wsLinks[+e.key - 1]; document.querySelector(a.getAttribute('href')).scrollIntoView(); return; }
+  if (e.key === 'j' || e.key === 'k') {
+    const n = Math.max(0, Math.min(lines.length - 1, (cur < 0 ? (e.key === 'j' ? -1 : lines.length) : cur) + (e.key === 'j' ? 1 : -1)));
+    setCur(n); lines[n].scrollIntoView({ block: 'nearest' });
+    const f = lines[n].querySelector('button, a'); if (f) f.focus({ preventScroll: true });
+  }
+});
+</script>
+</body>
+</html>
