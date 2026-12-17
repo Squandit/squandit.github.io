@@ -1,0 +1,5 @@
+base_url = "https://squandit.github.io"
+title = "quinn"
+description = "quinn (squandit) builds cool shit, mostly in rust."
+compile_sass = false
+build_search_index = false

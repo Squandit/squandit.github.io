@@ -1,0 +1,64 @@
+# Design
+
+## What it is
+
+Quinn's site (squandit.github.io). It's a home on the internet: who he is, projects, writing, and his setup. Readers are friends, people from GitHub/Discord, and anyone who finds his stuff. Only his first name and handle go on it. No city, school, age or real email.
+
+## Direction: biro on printer paper
+
+A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
+
+- the halftone squid on the home page (tentacles sway, eyes follow the cursor)
+- hand-drawn biro underlines that draw in on link hover
+- j / k keyboard navigation
+
+**It must never be:** busy, themed (the orienteering map version was tried and rejected), dark-mode, a card grid, or a copy of nav's site.
+
+## The squid (logo)
+
+The mark is simple enough to draw by hand in 3 steps:
+
+1. a pointy arch, closed flat at the bottom
+2. two dots, low down near the flat bit
+3. three squiggles hanging off the bottom (they never have to match)
+
+Canonical geometry on a 32 grid, `viewBox="0 1 32 32"`:
+
+- head `M9 20 C9 12 12 7 16 3 C20 7 23 12 23 20 Z`
+- tentacles `M12 20 Q10 22.5 12 25 T12 30`, `M16 20 Q14 23 16 26 T16 31`, `M20 20 Q18 22.5 20 25 T20 30`
+- eyes: dots at (13.5, 16.5) and (18.5, 16.5)
+
+`static/squid.svg`, `static/favicon.svg` and `static/squid.js` all use these. Change them together.
+
+Sizes: the halftone `<squid-mark>` is for 120 px and up. Below that use the line SVG (stroke 2.5, or 3 at 16 px).
+
+## Palette (light only)
+
+| name  | hex       | role                                  |
+|-------|-----------|---------------------------------------|
+| paper | `#FAFAF8` | background                            |
+| ink   | `#1E3BB3` | all text, the squid, links (9:1 on paper) |
+| muted | `#5A6BAE` | secondary text (5:1 on paper)         |
+| rule  | `#DCE0EE` | hairlines, if ever needed             |
+
+No other colours. Hierarchy comes from weight and ink vs muted.
+
+## Type
+
+Two families (Google Fonts):
+
+- **Shrikhand**: the name only (`.name`), `clamp(64px, 8vw, 128px)`. Fat and chunky against the thin dotted squid. Don't spread it to other text.
+- **Recursive** for everything else. Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
+
+Lowercase, casual copy. Swearing is fine.
+
+## Space and layout
+
+4 px base: 4, 8, 12, 16, 24, 32, 48, 64. Reading column is 560 px (480 on the home hero). Sections are 32 apart, paragraphs 16.
+
+Home first screen (`.hero`): text and squid sit together as one centred group, like nav's site but mirrored: words on the left, the squid on the right at 90% of the screen height. The text column (min 360 px) shrinks before the squid does. Under 880 px the squid goes on top (320 px wide) and the text follows.
+
+## Motion
+
+- transforms/strokes: about 0.2–0.4 s, `cubic-bezier(.16, 1, .3, 1)`
+- with `prefers-reduced-motion`, the squid stops swaying (its eyes still follow) and underlines appear instantly

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block main_class %}hero{% endblock main_class %}
+
+{% block content %}
+<div class="hero-text">
+  <header class="intro">
+    <h1 class="name">quinn</h1>
+    <p class="muted">squandit on the internet</p>
+  </header>
+
+  <div class="about">
+    {{ section.content | safe }}
+  </div>
+
+  <nav aria-label="Main">
+    <ul class="links">
+      <li><a class="lk" href="/projects/"><span class="nm">projects<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 18 2, 34 8, 52 5 S 84 2, 99 6"/></svg></span><span class="desc">things i've built</span></a></li>
+      <li><a class="lk" href="/writing/"><span class="nm">writing<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 5 C 22 8, 40 2, 60 5 S 88 7, 99 4"/></svg></span><span class="desc">devlogs, me figuring shit out</span></a></li>
+      <li><a class="lk" href="/setup/"><span class="nm">setup<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 25 3, 45 7, 70 4 S 92 5, 99 6"/></svg></span><span class="desc">what i'm running</span></a></li>
+      <li><a class="lk" href="https://github.com/Squandit"><span class="nm">github<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 4 C 20 7, 42 3, 62 6 S 86 3, 99 5"/></svg></span><span class="desc">github.com/Squandit</span></a></li>
+    </ul>
+  </nav>
+
+  <p class="hint">j and k to move, enter to open</p>
+</div>
+
+<squid-mark></squid-mark>
+{% endblock content %}

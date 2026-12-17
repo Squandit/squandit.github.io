@@ -1,0 +1,172 @@
+/* Direction: "biro on printer paper". One cobalt ink, quiet single column.
+   See DESIGN.md before changing anything here. */
+
+:root {
+  --paper: #FAFAF8;
+  --ink: #1E3BB3;
+  --muted: #5A6BAE;
+  --rule: #DCE0EE;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --col: 560px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: 'Recursive', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  font-variation-settings: 'CASL' 0;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+.col {
+  max-width: calc(var(--col) + 2 * var(--s5));
+  margin: 0 auto;
+  padding: var(--s8) var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+}
+
+squid-mark {
+  display: block;
+  aspect-ratio: 3 / 4;
+  pointer-events: none; /* it watches the cursor from the window; never block clicks */
+}
+
+/* Home: the first screen. Words and a big squid as one centred group,
+   the squid on the right watching the cursor while you read. */
+.hero {
+  min-height: 100svh;
+  padding: 0 var(--s8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s5);
+}
+
+.hero-text {
+  flex: 1 1 360px;
+  max-width: 480px;
+  padding-block: var(--s7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+}
+
+/* Nearly full height. The text column (min 360px) gives up width before
+   the squid does. */
+.hero squid-mark {
+  flex: none;
+  width: min(90svh * 3 / 4, 100% - var(--s5) - 360px);
+  margin-left: calc(-1 * var(--s7)); /* optical: the box has empty halo space on its left */
+}
+
+@media (max-width: 880px) {
+  .hero {
+    min-height: 0;
+    max-width: calc(var(--col) + 2 * var(--s5));
+    margin: 0 auto;
+    padding: var(--s5) var(--s5) var(--s8);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s5);
+  }
+
+  .hero-text { flex: none; padding-block: 0; }
+
+  .hero squid-mark {
+    order: -1;
+    width: min(100%, 320px);
+    margin-left: -16px; /* optical: the dot halo makes it look indented */
+  }
+}
+
+/* The name is the one place the display face appears. */
+.name {
+  margin: 0;
+  font-family: 'Shrikhand', 'Recursive', serif;
+  font-weight: 400;
+  font-size: clamp(64px, 8vw, 128px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.intro p { margin: var(--s3) 0 0; }
+.muted { color: var(--muted); }
+
+.about { display: flex; flex-direction: column; gap: var(--s4); }
+.about p { margin: 0; text-wrap: pretty; }
+.about p:last-child { color: var(--muted); }
+
+/* Links: a biro underline draws in on hover / focus */
+.links { list-style: none; margin: 0; padding: 0; }
+
+.lk {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s5);
+  padding: var(--s3) 0;
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+}
+
+.lk .nm { position: relative; flex: none; font-weight: 550; }
+.lk .desc { color: var(--muted); }
+
+.scr {
+  position: absolute;
+  left: -3px;
+  bottom: -6px;
+  width: calc(100% + 6px);
+  height: 9px;
+  overflow: visible;
+}
+
+.scr path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset .4s var(--ease);
+}
+
+.lk:hover .scr path,
+.lk:focus-visible .scr path { stroke-dashoffset: 0; }
+
+.lk:focus-visible .nm {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .lk { flex-wrap: wrap; column-gap: var(--s5); row-gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr path { transition: none; }
+}
