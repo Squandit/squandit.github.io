@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
-  <script type="module" src="{{ get_url(path='squid.js') }}"></script>
-  <script type="module" src="{{ get_url(path='keys.js') }}"></script>
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  <script type="module" src="{{ get_url(path='squid.js', cachebust=true) }}"></script>
+  <script type="module" src="{{ get_url(path='keys.js', cachebust=true) }}"></script>
 </head>
 <body>
   <main class="{% block main_class %}col{% endblock main_class %}">
