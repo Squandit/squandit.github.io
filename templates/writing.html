@@ -15,7 +15,7 @@
 {% if section.pages %}
 <ul class="links rows posts">
   {% for page in section.pages %}
-  <li><a class="lk row" href="{{ page.permalink | safe }}"><time class="desc" datetime="{{ page.date }}">{{ page.date | date(format="%-d %b") | lower }}</time><span class="nm">{{ page.title }}<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 18 2, 34 8, 52 5 S 84 2, 99 6"/></svg></span></a></li>
+  <li><a class="lk row" href="{{ page.permalink | safe }}"><time class="desc" datetime="{{ page.date }}">{{ page.date | date(format="%-d %b") | lower }}</time><span class="nm">{{ page.title }}<span class="scr" aria-hidden="true"><svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 18 2, 34 8, 52 5 S 84 2, 99 6"/></svg></span></span></a></li>
   {% endfor %}
 </ul>
 {% else %}

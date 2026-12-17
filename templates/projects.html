@@ -29,7 +29,7 @@
   <div class="prose">{{ p.content | safe }}</div>
   {% if p.extra.repo %}
   <ul class="links">
-    <li><a class="lk" href="{{ p.extra.repo }}"><span class="nm">repo<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 5 C 20 8, 44 3, 64 6 S 88 3, 99 5"/></svg></span><span class="desc">{{ p.extra.repo | replace(from="https://", to="") }}</span></a></li>
+    <li><a class="lk" href="{{ p.extra.repo }}"><span class="nm">repo<span class="scr" aria-hidden="true"><svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 5 C 20 8, 44 3, 64 6 S 88 3, 99 5"/></svg></span></span><span class="desc">{{ p.extra.repo | replace(from="https://", to="") }}</span></a></li>
   </ul>
   {% endif %}
 </article>
@@ -44,7 +44,7 @@
     {% for p in section.pages %}{% if p.extra.claude %}
     <li>
       {% if p.extra.repo %}
-      <a class="lk row" href="{{ p.extra.repo }}"><span class="nm">{{ p.title }}<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 22 3, 40 8, 60 5 S 86 3, 99 6"/></svg></span><span class="desc">{{ p.description }}</span></a>
+      <a class="lk row" href="{{ p.extra.repo }}"><span class="nm">{{ p.title }}<span class="scr" aria-hidden="true"><svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 22 3, 40 8, 60 5 S 86 3, 99 6"/></svg></span></span><span class="desc">{{ p.description }}</span></a>
       {% else %}
       <div class="row"><span class="nm">{{ p.title }}</span><span class="desc">{{ p.description }}</span></div>
       {% endif %}

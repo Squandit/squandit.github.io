@@ -19,6 +19,7 @@
 
   --col: 560px;
   --ease: cubic-bezier(.16, 1, .3, 1);
+  --pen: cubic-bezier(.45, .05, .25, 1); /* a hand: gets going, steady, eases off */
 }
 
 * { box-sizing: border-box; }
@@ -140,20 +141,29 @@ squid-mark {
 .lk .nm { position: relative; justify-self: start; font-weight: 550; }
 .lk .desc { color: var(--muted); }
 
+/* The pen stroke: a window slides in from the left while the line inside
+   slides the other way by the same amount, so the line stays put and is
+   revealed left to right. Both are transforms, so the GPU animates them
+   smoothly at any width. overflow-clip-margin keeps the round caps. */
 .scr {
   position: absolute;
   left: -3px;
   bottom: -6px;
   width: calc(100% + 6px);
   height: 9px;
-  overflow: visible;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  pointer-events: none;
+  transform: translateX(calc(-100% - 8px)); /* the extra 8px keeps the clip margin from showing a stub */
+  transition: transform .6s var(--pen);
 }
-
-/* Drawn in left to right by unclipping it, which works at any width
-   (dash tricks break on long titles with a non-scaling stroke). */
-.scr {
-  clip-path: inset(-4px 100% -4px -4px);
-  transition: clip-path .7s var(--ease);
+.scr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateX(calc(100% + 8px));
+  transition: transform .6s var(--pen);
 }
 .scr path {
   fill: none;
@@ -163,7 +173,9 @@ squid-mark {
 }
 
 .lk:hover .scr,
-.lk:focus-visible .scr { clip-path: inset(-4px -4px -4px -4px); }
+.lk:hover .scr svg,
+.lk:focus-visible .scr,
+.lk:focus-visible .scr svg { transform: none; }
 
 .lk:focus-visible .nm {
   outline: 2px solid var(--ink);
@@ -286,7 +298,7 @@ squid-mark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scr { transition: none; }
+  .scr, .scr svg { transition: none; }
   .circled path { animation: none; stroke-dashoffset: 0; }
 }
 
