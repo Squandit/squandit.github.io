@@ -48,7 +48,7 @@ No other colours. Hierarchy comes from weight and ink vs muted. Mark is a pen ma
 
 One family (Google Fonts):
 
-- **Recursive** for everything. The name (`.name`) is Recursive at weight 1000, `CASL 1`, `clamp(64px, 8vw, 120px)`, tracked -0.04em: fat and chunky against the thin dotted squid. (Shrikhand was tried for the name and dropped on 2026-12-17.) Everything else: Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
+- **Recursive** for everything, the name included (for now). The name (`.name`) is weight 700, `CASL 0`, `clamp(64px, 8vw, 120px)`, tracked -0.03em. Tried and dropped on 2026-12-17: Shrikhand, Recursive 1000 casual, and two boards of display faces (caveat, unbounded, syne, bricolage, pixelify, fraunces, rubik, dm serif, outfit). Everything else: Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
 
 Lowercase, casual copy. Swearing is fine.
 
