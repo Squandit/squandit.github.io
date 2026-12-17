@@ -60,33 +60,50 @@ const ARMS = [
   [...quad([20, 20], [18, 22.5], [20, 25], 8), ...quad([20, 25], [22, 27.5], [20, 30], 8).slice(1)],
 ];
 
-// A polyline plus its bounding box grown by REACH, so far-away dots skip it.
-function line(pts) {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of pts) {
-    if (x < x0) x0 = x;
-    if (x > x1) x1 = x;
-    if (y < y0) y0 = y;
-    if (y > y1) y1 = y;
+// Writes each cell's distance to a polyline (minus the half stroke) into
+// `dist`, keeping the smaller value. It only visits the cells near each
+// segment, which is what keeps this cheap enough to run every frame.
+function stamp(dist, g, pts) {
+  const { cols, rows, ux, uy } = g;
+  for (let s = 0; s < pts.length - 1; s++) {
+    const ax = pts[s][0], ay = pts[s][1];
+    const dx = pts[s + 1][0] - ax, dy = pts[s + 1][1] - ay;
+    const len = dx * dx + dy * dy;
+    const i0 = Math.max(0, Math.floor((Math.min(ax, ax + dx) - REACH - VIEW.x0) / ux));
+    const i1 = Math.min(cols - 1, Math.ceil((Math.max(ax, ax + dx) + REACH - VIEW.x0) / ux));
+    const j0 = Math.max(0, Math.floor((Math.min(ay, ay + dy) - REACH - VIEW.y0) / uy));
+    const j1 = Math.min(rows - 1, Math.ceil((Math.max(ay, ay + dy) + REACH - VIEW.y0) / uy));
+    for (let j = j0; j <= j1; j++) {
+      const py = VIEW.y0 + (j + 0.5) * uy;
+      for (let i = i0; i <= i1; i++) {
+        const px = VIEW.x0 + (i + 0.5) * ux;
+        let t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ex = ax + t * dx - px, ey = ay + t * dy - py;
+        const d = Math.sqrt(ex * ex + ey * ey) - HALF_STROKE;
+        const k = j * cols + i;
+        if (d < dist[k]) dist[k] = d;
+      }
+    }
   }
-  return { pts, x0: x0 - REACH, y0: y0 - REACH, x1: x1 + REACH, y1: y1 + REACH };
 }
 
-const HEAD_LINE = line(HEAD);
-
-function segDist(px, py, pts) {
-  let best = Infinity;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const ax = pts[i][0], ay = pts[i][1];
-    const dx = pts[i + 1][0] - ax, dy = pts[i + 1][1] - ay;
-    const len = dx * dx + dy * dy;
-    let t = len ? ((px - ax) * dx + (py - ay) * dy) / len : 0;
-    t = t < 0 ? 0 : t > 1 ? 1 : t;
-    const ex = ax + t * dx - px, ey = ay + t * dy - py;
-    const d = ex * ex + ey * ey;
-    if (d < best) best = d;
+// Same for a round dot (the eyes).
+function stampDot(dist, g, cx, cy, r) {
+  const { cols, rows, ux, uy } = g;
+  const i0 = Math.max(0, Math.floor((cx - r - HALO - VIEW.x0) / ux));
+  const i1 = Math.min(cols - 1, Math.ceil((cx + r + HALO - VIEW.x0) / ux));
+  const j0 = Math.max(0, Math.floor((cy - r - HALO - VIEW.y0) / uy));
+  const j1 = Math.min(rows - 1, Math.ceil((cy + r + HALO - VIEW.y0) / uy));
+  for (let j = j0; j <= j1; j++) {
+    const py = VIEW.y0 + (j + 0.5) * uy;
+    for (let i = i0; i <= i1; i++) {
+      const px = VIEW.x0 + (i + 0.5) * ux;
+      const d = Math.hypot(px - cx, py - cy) - r;
+      const k = j * cols + i;
+      if (d < dist[k]) dist[k] = d;
+    }
   }
-  return Math.sqrt(best);
 }
 
 class SquidMark extends HTMLElement {
@@ -152,12 +169,47 @@ class SquidMark extends HTMLElement {
   resize() {
     const r = this.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cell = Number(this.getAttribute('cell')) || 6;
+    // dots stay about 6 px apart, but never more than 150 across: on a big
+    // 4K squid finer dots don't show, they just cost frames
+    const cell = Math.max(Number(this.getAttribute('cell')) || 6, r.width / 150);
     this.canvas.width = Math.max(1, Math.round(r.width * dpr));
     this.canvas.height = Math.max(1, Math.round(r.height * dpr));
     this.cols = Math.max(8, Math.round(r.width / cell));
     this.rows = Math.max(8, Math.round(r.height / cell));
+    this.grid = {
+      cols: this.cols,
+      rows: this.rows,
+      ux: (VIEW.x1 - VIEW.x0) / this.cols,
+      uy: (VIEW.y1 - VIEW.y0) / this.rows,
+    };
+    // The head never moves, so its distances are worked out once here.
+    this.headDist = new Float32Array(this.cols * this.rows).fill(Infinity);
+    stamp(this.headDist, this.grid, HEAD);
+    this.dist = new Float32Array(this.cols * this.rows);
+
+    // Only the tentacles and eyes move. Everything outside the box they can
+    // reach is drawn once onto a still layer; each frame just copies that
+    // and repaints the box. The eyes' box sits inside the tentacles' columns.
+    const g = this.grid;
+    const col = (x) => Math.min(this.cols, Math.max(0, Math.floor((x - VIEW.x0) / g.ux)));
+    const row = (y) => Math.min(this.rows, Math.max(0, Math.floor((y - VIEW.y0) / g.uy)));
+    const pad = REACH + SWAY + 0.5;
+    const eyePad = EYE_R + HALO + GAZE_MAX + 0.5;
+    this.zone = {
+      i0: col(10 - pad), i1: col(22 + pad) + 1, // tentacle columns
+      j0: row(20 - pad), // tentacles run from here to the bottom
+      e0: row(16.5 - eyePad), // eye rows: e0 up to j0
+      ei0: col(13.5 - eyePad), ei1: col(18.5 + eyePad) + 1,
+    };
     this.color = getComputedStyle(this).color;
+    this.layer = document.createElement('canvas');
+    this.layer.width = this.canvas.width;
+    this.layer.height = this.canvas.height;
+    const lctx = this.layer.getContext('2d');
+    lctx.fillStyle = this.color || '#1E3BB3';
+    lctx.beginPath();
+    this.dots(lctx, this.headDist, (i, j) => !this.moves(i, j));
+    lctx.fill();
     this.draw();
     this.kick();
   }
@@ -168,8 +220,7 @@ class SquidMark extends HTMLElement {
 
   frame(t) {
     this.raf = 0;
-    // ~30 fps is plenty for a lazy squid and halves the work
-    if (this.last && t - this.last < 30) { this.kick(); return; }
+    // full frame rate: each frame only redoes the tentacles and eyes
     const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 0;
     this.last = t;
     const moving = !this.still.matches;
@@ -185,52 +236,55 @@ class SquidMark extends HTMLElement {
     else this.last = 0;
   }
 
-  draw() {
+  // Is cell (i, j) in the box the tentacles and eyes can reach?
+  moves(i, j) {
+    const z = this.zone;
+    if (j >= z.j0) return i >= z.i0 && i < z.i1;
+    return j >= z.e0 && i >= z.ei0 && i < z.ei1;
+  }
+
+  // Adds a dot to the path for every cell `want` picks, sized by distance.
+  dots(ctx, dist, want) {
     const { cols, rows } = this;
-    if (!cols) return;
-    const { width: w, height: h } = this.canvas;
-    const ctx = this.canvas.getContext('2d');
-    ctx.clearRect(0, 0, w, h);
-
-    const lines = [HEAD_LINE];
-    ARMS.forEach((arm, k) => {
-      lines.push(line(arm.map(([x, y]) =>
-        [x + Math.sin(this.phase + y * 0.45 + k * 0.7) * SWAY * ((y - 20) / 11), y])));
-    });
-    const eyes = EYES.map(([x, y]) => [x + this.gaze[0], y + this.gaze[1]]);
-
-    const cw = w / cols, ch = h / rows;
-    const ux = (VIEW.x1 - VIEW.x0) / cols, uy = (VIEW.y1 - VIEW.y0) / rows;
+    const cw = this.canvas.width / cols, ch = this.canvas.height / rows;
     const dotMax = Math.min(cw, ch);
-
-    ctx.fillStyle = this.color || '#1E3BB3';
-    ctx.beginPath();
     for (let j = 0; j < rows; j++) {
-      const y = VIEW.y0 + (j + 0.5) * uy;
       for (let i = 0; i < cols; i++) {
-        const x = VIEW.x0 + (i + 0.5) * ux;
-
-        let d = Infinity;
-        for (const l of lines) {
-          if (x < l.x0 || x > l.x1 || y < l.y0 || y > l.y1) continue;
-          d = Math.min(d, segDist(x, y, l.pts) - HALF_STROKE);
-        }
-        for (const [ex, ey] of eyes) d = Math.min(d, Math.hypot(x - ex, y - ey) - EYE_R);
-        if (d >= HALO) continue;
-
+        const d = dist[j * cols + i];
+        if (d >= HALO || !want(i, j)) continue;
         let tone = 1;
         if (d > 0) {
           const f = 1 - d / HALO;
           tone = f * f * 0.5;
         }
         if (tone < 0.05) continue;
-
         const r = ((0.12 + 0.88 * tone) * dotMax) / 2;
         const cx = (i + 0.5) * cw, cy = (j + 0.5) * ch;
         ctx.moveTo(cx + r, cy);
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
       }
     }
+  }
+
+  draw() {
+    const { cols, grid, dist } = this;
+    if (!cols) return;
+    const { width: w, height: h } = this.canvas;
+    const ctx = this.canvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+
+    // start from the head, then add the swaying tentacles and the eyes
+    dist.set(this.headDist);
+    ARMS.forEach((arm, k) => {
+      stamp(dist, grid, arm.map(([x, y]) =>
+        [x + Math.sin(this.phase + y * 0.45 + k * 0.7) * SWAY * ((y - 20) / 11), y]));
+    });
+    for (const [x, y] of EYES) stampDot(dist, grid, x + this.gaze[0], y + this.gaze[1], EYE_R);
+
+    ctx.drawImage(this.layer, 0, 0);
+    ctx.fillStyle = this.color || '#1E3BB3';
+    ctx.beginPath();
+    this.dots(ctx, dist, (i, j) => this.moves(i, j));
     ctx.fill();
   }
 }
