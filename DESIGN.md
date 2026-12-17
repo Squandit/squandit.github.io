@@ -36,10 +36,10 @@ Sizes: the halftone `<squid-mark>` is for 120 px and up. Below that use the line
 
 | name  | hex       | role                                  |
 |-------|-----------|---------------------------------------|
-| paper | `#FAFAF8` | background                            |
-| ink   | `#1E3BB3` | all text, the squid, links (9:1 on paper) |
-| muted | `#5A6BAE` | secondary text (5:1 on paper)         |
-| rule  | `#DCE0EE` | hairlines, if ever needed             |
+| paper | `#ECEEF2` | background: grey-blue, never plain white |
+| ink   | `#1E3BB3` | all text, the squid, links (7.7:1 on paper) |
+| muted | `#4E60A6` | secondary text (5:1 on paper)         |
+| rule  | `#D3D8E6` | hairlines, if ever needed             |
 
 No other colours. Hierarchy comes from weight and ink vs muted.
 

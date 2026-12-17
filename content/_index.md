@@ -1,8 +1,8 @@
 +++
 +++
 
-i build cool shit. lately that's mostly rust, plus small web apps and the occasional bit of hardware that shouldn't work but does.
+i build cool shit. i code in rust, but love complex pcb work and hardware design.
 
-switched to linux when i started coding. now it's arch and hyprland, and i've broken my config more times than i'll admit.
+switched to linux cos windows fucking sucks, so now im running arch linux with riced dusky.
 
-away from the keyboard: orienteering and minecraft speedruns.
+away from coding: orienteering and minecraft speedruns.

@@ -2,10 +2,10 @@
    See DESIGN.md before changing anything here. */
 
 :root {
-  --paper: #FAFAF8;
+  --paper: #ECEEF2;
   --ink: #1E3BB3;
-  --muted: #5A6BAE;
-  --rule: #DCE0EE;
+  --muted: #4E60A6;
+  --rule: #D3D8E6;
 
   --s1: 4px;
   --s2: 8px;
@@ -51,6 +51,7 @@ squid-mark {
   aspect-ratio: 3 / 4;
   pointer-events: none; /* it watches the cursor from the window; never block clicks */
 }
+
 
 /* Home: the first screen. Words and a big squid as one centred group,
    the squid on the right watching the cursor while you read. */
