@@ -1,4 +1,5 @@
-// <squid-mark>: the squid, drawn as halftone dots on a canvas.
+// <squid-mark>: the squid, drawn in ASCII. The same soft-edged ink as the old
+// halftone dots, but each dot is now a character picked by how dark it is.
 //
 // The shape lives on a 32-unit grid (the same paths as squid.svg and
 // favicon.svg, viewBox "0 1 32 32"), so the logo and the live squid always
@@ -9,7 +10,8 @@
 // sway stops and the eyes jump instead of easing.
 //
 // Usage: <squid-mark></squid-mark>, sized with CSS (keep it 3:4).
-// Optional attribute: cell="6" (CSS px per dot; smaller = finer halftone).
+// Rows follow the height (about 11 px type, 40 to 72 rows). Optional
+// attribute: rows="60" to fix it.
 
 const VIEW = { x0: 4, x1: 28, y0: 1, y1: 33 }; // grid units shown by the element
 const HALF_STROKE = 0.85; // half the line width, in grid units
@@ -17,9 +19,10 @@ const EYE_R = 1.35;
 const EYES = [[13.5, 16.5], [18.5, 16.5]];
 const EYE_MID = [16, 16.5];
 const GAZE_MAX = 0.9; // how far the eyes can move, in grid units
-const HALO = 1.8; // how far the soft dot fade reaches past the lines
+const HALO = 1.4; // how far the soft fade reaches past the lines
 const SWAY = 0.9; // tentacle sway at the tips, in grid units
-const REACH = HALF_STROKE + HALO; // past this distance from a line, no dot
+const REACH = HALF_STROKE + HALO; // past this distance from a line, no character
+const RAMP = ' .:-=+*#%@'; // light to dark
 
 function cubic(a, b, c, d, n) {
   const out = [];
@@ -91,13 +94,13 @@ function segDist(px, py, pts) {
 
 class SquidMark extends HTMLElement {
   connectedCallback() {
-    if (!this.canvas) {
-      this.canvas = document.createElement('canvas');
-      this.canvas.style.cssText = 'display:block;width:100%;height:100%';
-      this.appendChild(this.canvas);
+    if (!this.pre) {
+      this.pre = document.createElement('pre');
+      this.pre.setAttribute('aria-hidden', 'true');
+      this.appendChild(this.pre);
     }
     if (!this.hasAttribute('role')) this.setAttribute('role', 'img');
-    if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', 'a squid drawn in dots');
+    if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', 'a squid drawn in ascii');
 
     this.phase = 0;
     this.gaze = [0, 0];
@@ -124,6 +127,8 @@ class SquidMark extends HTMLElement {
       if (this.visible) this.kick();
     });
     this.io.observe(this);
+    // the character width is only right once the web font is in
+    document.fonts?.ready.then(() => this.resize());
   }
 
   disconnectedCallback() {
@@ -151,13 +156,19 @@ class SquidMark extends HTMLElement {
 
   resize() {
     const r = this.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cell = Number(this.getAttribute('cell')) || 6;
-    this.canvas.width = Math.max(1, Math.round(r.width * dpr));
-    this.canvas.height = Math.max(1, Math.round(r.height * dpr));
-    this.cols = Math.max(8, Math.round(r.width / cell));
-    this.rows = Math.max(8, Math.round(r.height / cell));
-    this.color = getComputedStyle(this).color;
+    if (!r.height) return;
+    const rows = Number(this.getAttribute('rows')) || Math.max(40, Math.min(72, Math.round(r.height / 11)));
+    const size = r.height / rows;
+    this.pre.style.fontSize = `${size}px`;
+    // measure one character of the mono face at this size
+    const probe = document.createElement('span');
+    probe.textContent = 'M'.repeat(40);
+    this.pre.textContent = '';
+    this.pre.appendChild(probe);
+    const advance = probe.getBoundingClientRect().width / 40 || size * 0.6;
+    this.rows = rows;
+    this.cols = Math.max(8, Math.floor(r.width / advance));
+    this.aspect = advance / size; // cell width over cell height
     this.draw();
     this.kick();
   }
@@ -168,9 +179,9 @@ class SquidMark extends HTMLElement {
 
   frame(t) {
     this.raf = 0;
-    // ~30 fps is plenty for a lazy squid and halves the work
-    if (this.last && t - this.last < 30) { this.kick(); return; }
-    const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 0;
+    // ~20 fps: the text is laid out again every frame, and a lazy squid doesn't need more
+    if (this.last && t - this.last < 50) { this.kick(); return; }
+    const dt = this.last ? Math.min(0.1, (t - this.last) / 1000) : 0;
     this.last = t;
     const moving = !this.still.matches;
 
@@ -188,9 +199,6 @@ class SquidMark extends HTMLElement {
   draw() {
     const { cols, rows } = this;
     if (!cols) return;
-    const { width: w, height: h } = this.canvas;
-    const ctx = this.canvas.getContext('2d');
-    ctx.clearRect(0, 0, w, h);
 
     const lines = [HEAD_LINE];
     ARMS.forEach((arm, k) => {
@@ -199,16 +207,17 @@ class SquidMark extends HTMLElement {
     });
     const eyes = EYES.map(([x, y]) => [x + this.gaze[0], y + this.gaze[1]]);
 
-    const cw = w / cols, ch = h / rows;
-    const ux = (VIEW.x1 - VIEW.x0) / cols, uy = (VIEW.y1 - VIEW.y0) / rows;
-    const dotMax = Math.min(cw, ch);
+    // A cell is `aspect` times as wide as it is tall, so a column covers
+    // fewer grid units than a row; the slice is centred left to right.
+    const uy = (VIEW.y1 - VIEW.y0) / rows;
+    const ux = this.aspect * uy;
+    const left = (VIEW.x0 + VIEW.x1) / 2 - (cols * ux) / 2;
 
-    ctx.fillStyle = this.color || '#1E3BB3';
-    ctx.beginPath();
+    let text = '';
     for (let j = 0; j < rows; j++) {
       const y = VIEW.y0 + (j + 0.5) * uy;
       for (let i = 0; i < cols; i++) {
-        const x = VIEW.x0 + (i + 0.5) * ux;
+        const x = left + (i + 0.5) * ux;
 
         let d = Infinity;
         for (const l of lines) {
@@ -216,22 +225,18 @@ class SquidMark extends HTMLElement {
           d = Math.min(d, segDist(x, y, l.pts) - HALF_STROKE);
         }
         for (const [ex, ey] of eyes) d = Math.min(d, Math.hypot(x - ex, y - ey) - EYE_R);
-        if (d >= HALO) continue;
 
-        let tone = 1;
-        if (d > 0) {
+        let tone = 0;
+        if (d <= 0) tone = 1;
+        else if (d < HALO) {
           const f = 1 - d / HALO;
           tone = f * f * 0.5;
         }
-        if (tone < 0.05) continue;
-
-        const r = ((0.12 + 0.88 * tone) * dotMax) / 2;
-        const cx = (i + 0.5) * cw, cy = (j + 0.5) * ch;
-        ctx.moveTo(cx + r, cy);
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        text += RAMP[Math.min(RAMP.length - 1, Math.round(tone * (RAMP.length - 1)))];
       }
+      text += '\n';
     }
-    ctx.fill();
+    this.pre.textContent = text;
   }
 }
 

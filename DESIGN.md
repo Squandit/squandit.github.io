@@ -8,7 +8,7 @@ Quinn's site (squandit.github.io). It's a home on the internet: who he is, proje
 
 A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
 
-- the halftone squid on the home page (tentacles sway, eyes follow the cursor)
+- the ASCII squid on the home page (tentacles sway, eyes follow the cursor)
 - hand-drawn biro underlines that draw in on link hover
 - j / k keyboard navigation
 
@@ -30,7 +30,7 @@ Canonical geometry on a 32 grid, `viewBox="0 1 32 32"`:
 
 `static/squid.svg`, `static/favicon.svg` and `static/squid.js` all use these. Change them together.
 
-Sizes: the halftone `<squid-mark>` is for 120 px and up. Below that use the line SVG (stroke 2.5, or 3 at 16 px).
+Sizes: the ASCII `<squid-mark>` (the old halftone dots, each dot now a character from ` .:-=+*#%@` by darkness, in Recursive with MONO on) is for 240 px and up. Below that use the line SVG (stroke 2.5, or 3 at 16 px).
 
 ## Palette (light only)
 
@@ -47,7 +47,7 @@ No other colours. Hierarchy comes from weight and ink vs muted.
 
 Two families (Google Fonts):
 
-- **Shrikhand**: the name only (`.name`), `clamp(64px, 8vw, 128px)`. Fat and chunky against the thin dotted squid. Don't spread it to other text.
+- **Shrikhand**: the name only (`.name`), `clamp(64px, 8vw, 128px)`. Fat and chunky against the ASCII squid. Don't spread it to other text.
 - **Recursive** for everything else. Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
 
 Lowercase, casual copy. Swearing is fine.

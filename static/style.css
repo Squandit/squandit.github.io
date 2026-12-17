@@ -49,7 +49,19 @@ body {
 squid-mark {
   display: block;
   aspect-ratio: 3 / 4;
+  overflow: hidden;
   pointer-events: none; /* it watches the cursor from the window; never block clicks */
+}
+
+/* Recursive's MONO axis gives the ASCII squid a monospace face from the same family. */
+squid-mark pre {
+  margin: 0;
+  font-family: 'Recursive', ui-monospace, monospace;
+  font-variation-settings: 'MONO' 1, 'CASL' 0;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  user-select: none;
 }
 
 
