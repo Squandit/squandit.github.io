@@ -6,7 +6,7 @@
   --ink: #1E3BB3;
   --muted: #4E60A6;
   --rule: #D3D8E6;
-  --red: #C8282E; /* the second biro: hover underlines and the 'right now' circle only */
+  --mark: #0C1C6B; /* darker navy biro: hover underlines and the 'right now' circle only */
 
   --s1: 4px;
   --s2: 8px;
@@ -157,7 +157,7 @@ squid-mark {
 }
 .scr path {
   fill: none;
-  stroke: var(--red);
+  stroke: var(--mark);
   stroke-width: 1.7;
   stroke-linecap: round;
 }
@@ -223,7 +223,7 @@ squid-mark {
 }
 .circled path {
   fill: none;
-  stroke: var(--red);
+  stroke: var(--mark);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -263,7 +263,7 @@ squid-mark {
 .post p, .post li { text-wrap: pretty; }
 .post ul, .post ol { padding-left: 1.1em; display: flex; flex-direction: column; gap: var(--s3); }
 .post li::marker { color: var(--muted); }
-.post a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
+.post a { color: var(--ink); text-decoration-color: var(--mark); text-underline-offset: 3px; }
 .post code { font-family: 'Recursive', ui-monospace, monospace; font-variation-settings: 'MONO' 1; font-size: .9em; }
 
 /* Setup: groups of short ledger rows. */

@@ -9,7 +9,7 @@ Quinn's site (squandit.github.io). It's a home on the internet: who he is, proje
 A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
 
 - the halftone squid on the home page (tentacles sway, eyes follow the cursor). ASCII versions, flat and 3D, were tried on 2026-12-17 and rejected: keep the dots
-- hand-drawn red biro underlines that draw in on link hover
+- hand-drawn navy biro underlines that draw in on link hover
 - j / k keyboard navigation
 
 **It must never be:** busy, themed (the orienteering map version was tried and rejected), dark-mode, a card grid, or a copy of nav's site.
@@ -40,9 +40,9 @@ Sizes: the halftone `<squid-mark>` is for 120 px and up. Below that use the line
 | ink   | `#1E3BB3` | all text, the squid, links (7.7:1 on paper) |
 | muted | `#4E60A6` | secondary text (5:1 on paper)         |
 | rule  | `#D3D8E6` | hairlines, if ever needed             |
-| red   | `#C8282E` | the second biro: hover underlines and the "right now" circle only (4.8:1) |
+| mark  | `#0C1C6B` | a darker navy biro: hover underlines and the "right now" circle only (red was tried and dropped) |
 
-No other colours. Hierarchy comes from weight and ink vs muted. Red is a pen mark, never text.
+No other colours. Hierarchy comes from weight and ink vs muted. Mark is a pen mark, never text.
 
 ## Type
 
