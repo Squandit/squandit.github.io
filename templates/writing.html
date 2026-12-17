@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}quinn's writing{% endblock title %}
+
+{% block content %}
+<a class="home" href="{{ get_url(path='/') }}" aria-label="home">
+  <svg viewBox="0 1 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 C9 12 12 7 16 3 C20 7 23 12 23 20 Z"/><path d="M12 20 Q10 22.5 12 25 T12 30"/><path d="M16 20 Q14 23 16 26 T16 31"/><path d="M20 20 Q18 22.5 20 25 T20 30"/></g><circle cx="13.5" cy="16.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="16.5" r="1.4" fill="currentColor"/></svg>
+</a>
+
+<header class="head">
+  <h1>{{ section.title }}</h1>
+  <p class="muted">{{ section.description }}</p>
+</header>
+
+{% if section.pages %}
+<ul class="links rows posts">
+  {% for page in section.pages %}
+  <li><a class="lk row" href="{{ page.permalink | safe }}"><time class="desc" datetime="{{ page.date }}">{{ page.date | date(format="%-d %b") | lower }}</time><span class="nm">{{ page.title }}<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 18 2, 34 8, 52 5 S 84 2, 99 6"/></svg></span></a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">nothing here yet.</p>
+{% endif %}
+{% endblock content %}

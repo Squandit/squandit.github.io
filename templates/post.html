@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · quinn{% endblock title %}
+
+{% block content %}
+<a class="home" href="{{ get_url(path='writing/', trailing_slash=true) }}" aria-label="back to writing">
+  <svg viewBox="0 1 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 C9 12 12 7 16 3 C20 7 23 12 23 20 Z"/><path d="M12 20 Q10 22.5 12 25 T12 30"/><path d="M16 20 Q14 23 16 26 T16 31"/><path d="M20 20 Q18 22.5 20 25 T20 30"/></g><circle cx="13.5" cy="16.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="16.5" r="1.4" fill="currentColor"/></svg>
+</a>
+
+<header class="post-head">
+  <h1>{{ page.title }}</h1>
+  <time class="muted" datetime="{{ page.date }}">{{ page.date | date(format="%-d %B %Y") | lower }}</time>
+</header>
+
+<article class="post">
+  {{ page.content | safe }}
+</article>
+{% endblock content %}
