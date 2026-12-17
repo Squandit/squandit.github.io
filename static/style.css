@@ -263,3 +263,23 @@ squid-mark pre {
   .scr path { transition: none; }
   .circled path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Load-in: the page settles in top to bottom while the squid spins round
+   to face you. Once, on load, and nowhere else. */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-text > *,
+.col > * {
+  animation: settle .7s var(--ease) both;
+}
+.hero-text > :nth-child(2), .col > :nth-child(2) { animation-delay: .08s; }
+.hero-text > :nth-child(3), .col > :nth-child(3) { animation-delay: .16s; }
+.hero-text > :nth-child(4), .col > :nth-child(4) { animation-delay: .24s; }
+.hero-text > :nth-child(n+5), .col > :nth-child(n+5) { animation-delay: .32s; }
+squid-mark { animation: settle 1s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > *, .col > *, squid-mark { animation: none; }
+}
