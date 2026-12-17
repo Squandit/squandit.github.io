@@ -1,0 +1,14 @@
+{#- Projects don't have their own pages yet: send /projects/<name>/ to the list. -#}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }}</title>
+  <link rel="canonical" href="{{ get_url(path='projects', trailing_slash=true) }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ get_url(path='projects', trailing_slash=true) }}">
+</head>
+<body>
+  <a href="{{ get_url(path='projects', trailing_slash=true) }}">projects</a>
+</body>
+</html>
