@@ -5,4 +5,5 @@ weight = 2
 
 [extra]
 claude = true
+repo = "https://github.com/Squandit/contour"
 +++

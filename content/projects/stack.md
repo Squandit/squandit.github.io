@@ -5,4 +5,5 @@ weight = 4
 
 [extra]
 claude = true
+repo = "https://github.com/Squandit/stack"
 +++
