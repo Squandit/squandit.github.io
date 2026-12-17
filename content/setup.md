@@ -18,7 +18,7 @@ rows = [
   ["os", "arch linux"],
   ["wm", "hyprland, with the config in lua"],
   ["rice", "dusky dotfiles. matugen pulls the colours out of the wallpaper"],
-  ["bar", "waybar, rofi for launching, mako for notifications"],
+  ["desktop", "scuttle, my own shell: bar, launcher and notifications in one"],
   ["browser", "zen"],
 ]
 
@@ -36,7 +36,7 @@ rows = [
 name = "making things"
 rows = [
   ["pcbs", "kicad"],
-  ["cad", "freecad, then cura for the 3d printer"],
+  ["cad", "fusion 360 (in wine), then cura for the 3d printer"],
   ["maps", "openorienteering mapper"],
   ["this site", "zola, on github pages"],
 ]
