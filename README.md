@@ -1,7 +1,8 @@
 # squandit.github.io
 
-Personal site. It is a working shell: `ls`, `cd`, `cat`, `open`, tab completion, history, and a few programs (`./running_app`, `./lcd`, `./habit`, `./usage-meter`, `./themes`). Type `help`.
+Quinn's personal site, built with [Zola](https://www.getzola.org/).
 
-- `index.html`: the shell, no build step
-- `editor.html`: the older editor-style version (type `vim`)
-- `shots/`: screenshots of the real apps, run locally on made-up data
+- `zola serve` to work on it locally (http://127.0.0.1:1111)
+- Pushing to `main` builds and deploys it to GitHub Pages (`.github/workflows/deploy.yml`)
+- `DESIGN.md` has the look and the rules for it
+- The old terminal-shell version of the site lives on the `old-site` branch

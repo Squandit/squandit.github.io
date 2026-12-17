@@ -1,6 +1,6 @@
 # squandit.github.io
 
-Quinn's personal site. Zola static site, deployed to GitHub Pages.
+Quinn's personal site. Zola static site, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main` (pushing `main` = going live). The old terminal-shell site is on the `old-site` branch.
 
 - Read `DESIGN.md` before any visual change, and use the not-slop skill.
 - Design work happens in small sections first, never the whole site at once.
