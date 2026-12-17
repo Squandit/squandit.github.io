@@ -8,7 +8,7 @@ Quinn's site (squandit.github.io). It's a home on the internet: who he is, proje
 
 A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
 
-- the ASCII squid on the home page (tentacles sway, eyes follow the cursor)
+- the 3D ASCII squid on the home page, drawn like donut.c (turns to watch the cursor, tentacles sway, drag it to spin it)
 - hand-drawn red biro underlines that draw in on link hover
 - j / k keyboard navigation
 
@@ -30,7 +30,7 @@ Canonical geometry on a 32 grid, `viewBox="0 1 32 32"`:
 
 `static/squid.svg`, `static/favicon.svg` and `static/squid.js` all use these. Change them together.
 
-Sizes: the ASCII `<squid-mark>` (the old halftone dots, each dot now a character from ` .:-=+*#%@` by darkness, in Recursive with MONO on) is for 240 px and up. Below that use the line SVG (stroke 2.5, or 3 at 16 px).
+Sizes: the ASCII `<squid-mark>` is for 240 px and up. It's a 3D model built from these paths (the arch spun into a head, the squiggles as tubes), sampled as points, z-buffered onto a character grid in Recursive with MONO on, and shaded like ink: lit side `.,:`, shadow and outline `#%`, eyes `@`. Head-on it's the logo. Below 240 px use the line SVG (stroke 2.5, or 3 at 16 px).
 
 ## Palette (light only)
 
@@ -46,7 +46,7 @@ No other colours. Hierarchy comes from weight and ink vs muted. Red is a pen mar
 
 ## Type
 
-Two families (Google Fonts):
+One family (Google Fonts):
 
 - **Recursive** for everything. The name (`.name`) is Recursive at weight 1000, `CASL 1`, `clamp(64px, 8vw, 120px)`, tracked -0.04em: fat and chunky against the ASCII squid. (Shrikhand was tried for the name and dropped on 2026-12-17.) Everything else: Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
 

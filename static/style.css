@@ -51,8 +51,11 @@ squid-mark {
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  pointer-events: none; /* it watches the cursor from the window; never block clicks */
+  cursor: grab; /* drag to spin it */
+  touch-action: pan-y; /* sideways drags spin it, the page still scrolls */
+  user-select: none;
 }
+squid-mark.dragging { cursor: grabbing; }
 
 /* Recursive's MONO axis gives the ASCII squid a monospace face from the same family. */
 squid-mark pre {
@@ -62,7 +65,6 @@ squid-mark pre {
   font-weight: 600;
   line-height: 1;
   text-align: center;
-  user-select: none;
 }
 
 
@@ -78,6 +80,8 @@ squid-mark pre {
 }
 
 .hero-text {
+  position: relative;
+  z-index: 1; /* above the squid's box where they overlap */
   flex: 1 1 360px;
   max-width: 480px;
   padding-block: var(--s7);
