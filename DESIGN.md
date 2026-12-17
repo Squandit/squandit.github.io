@@ -9,7 +9,7 @@ Quinn's site (squandit.github.io). It's a home on the internet: who he is, proje
 A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
 
 - the ASCII squid on the home page (tentacles sway, eyes follow the cursor)
-- hand-drawn biro underlines that draw in on link hover
+- hand-drawn red biro underlines that draw in on link hover
 - j / k keyboard navigation
 
 **It must never be:** busy, themed (the orienteering map version was tried and rejected), dark-mode, a card grid, or a copy of nav's site.
@@ -40,15 +40,15 @@ Sizes: the ASCII `<squid-mark>` (the old halftone dots, each dot now a character
 | ink   | `#1E3BB3` | all text, the squid, links (7.7:1 on paper) |
 | muted | `#4E60A6` | secondary text (5:1 on paper)         |
 | rule  | `#D3D8E6` | hairlines, if ever needed             |
+| red   | `#C8282E` | the second biro: hover underlines and the "right now" circle only (4.8:1) |
 
-No other colours. Hierarchy comes from weight and ink vs muted.
+No other colours. Hierarchy comes from weight and ink vs muted. Red is a pen mark, never text.
 
 ## Type
 
 Two families (Google Fonts):
 
-- **Shrikhand**: the name only (`.name`), `clamp(64px, 8vw, 128px)`. Fat and chunky against the ASCII squid. Don't spread it to other text.
-- **Recursive** for everything else. Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
+- **Recursive** for everything. The name (`.name`) is Recursive at weight 1000, `CASL 1`, `clamp(64px, 8vw, 120px)`, tracked -0.04em: fat and chunky against the ASCII squid. (Shrikhand was tried for the name and dropped on 2026-12-17.) Everything else: Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
 
 Lowercase, casual copy. Swearing is fine.
 
@@ -60,5 +60,5 @@ Home first screen (`.hero`): text and squid sit together as one centred group, l
 
 ## Motion
 
-- transforms/strokes: about 0.2–0.4 s, `cubic-bezier(.16, 1, .3, 1)`
+- transforms about 0.2–0.4 s, pen strokes 0.7–0.8 s, `cubic-bezier(.16, 1, .3, 1)`
 - with `prefers-reduced-motion`, the squid stops swaying (its eyes still follow) and underlines appear instantly

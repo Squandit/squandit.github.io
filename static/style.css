@@ -6,6 +6,7 @@
   --ink: #1E3BB3;
   --muted: #4E60A6;
   --rule: #D3D8E6;
+  --red: #C8282E; /* the second biro: hover underlines and the 'right now' circle only */
 
   --s1: 4px;
   --s2: 8px;
@@ -113,14 +114,15 @@ squid-mark pre {
   }
 }
 
-/* The name is the one place the display face appears. */
+/* The name: Recursive at its heaviest and most casual, the loudest thing on the page. */
 .name {
   margin: 0;
-  font-family: 'Shrikhand', 'Recursive', serif;
-  font-weight: 400;
-  font-size: clamp(64px, 8vw, 128px);
+  font-family: 'Recursive', system-ui, sans-serif;
+  font-weight: 1000;
+  font-variation-settings: 'CASL' 1;
+  font-size: clamp(64px, 8vw, 120px);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
 }
 
 .intro p { margin: var(--s3) 0 0; }
@@ -130,20 +132,22 @@ squid-mark pre {
 .about p { margin: 0; text-wrap: pretty; }
 .about p:last-child { color: var(--muted); }
 
-/* Links: a biro underline draws in on hover / focus */
+/* Links: a red biro underline draws in on hover / focus. Names in one
+   column, what they are in the next, so the descriptions line up. */
 .links { list-style: none; margin: 0; padding: 0; }
 
 .lk {
-  display: flex;
+  display: grid;
+  grid-template-columns: 5em 1fr;
   align-items: baseline;
-  gap: var(--s5);
-  padding: var(--s3) 0;
+  column-gap: var(--s5);
+  padding: var(--s2) 0;
   color: var(--ink);
   text-decoration: none;
   outline: none;
 }
 
-.lk .nm { position: relative; flex: none; font-weight: 550; }
+.lk .nm { position: relative; justify-self: start; font-weight: 550; }
 .lk .desc { color: var(--muted); }
 
 .scr {
@@ -157,12 +161,12 @@ squid-mark pre {
 
 .scr path {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--red);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  transition: stroke-dashoffset .4s var(--ease);
+  transition: stroke-dashoffset .7s var(--ease);
 }
 
 .lk:hover .scr path,
@@ -226,20 +230,16 @@ squid-mark pre {
 }
 .circled path {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--red);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: pen .5s var(--ease) .3s forwards;
+  animation: pen .8s var(--ease) .3s forwards;
 }
 @keyframes pen { to { stroke-dashoffset: 0; } }
 
-@media (max-width: 480px) {
-  .lk { flex-wrap: wrap; column-gap: var(--s5); row-gap: 0; }
-}
-
-/* Made with claude: a ledger. Names in one column, what they are in the next. */
+/* Made with claude: the same ledger as the links, with room for longer descriptions. */
 .made { display: flex; flex-direction: column; gap: var(--s3); margin-top: var(--s4); }
 .row {
   display: grid;
