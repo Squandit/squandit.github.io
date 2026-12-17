@@ -256,8 +256,24 @@ squid-mark {
 .row .nm { position: relative; justify-self: start; font-weight: 550; }
 .row .desc { color: var(--muted); text-wrap: pretty; }
 
-/* Writing: the date in the first column, the title as the link. */
+/* Writing: the date in the first column, the title as the link, and the
+   start of the post under it so you can tell them apart without clicking. */
 .posts .row .desc { font-variant-numeric: tabular-nums; }
+.posts .ex {
+  grid-column: 2;
+  margin-top: var(--s1);
+  font-size: 15px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+@media (max-width: 480px) {
+  .posts .ex { grid-column: 1; }
+}
 
 /* A post: one column of plain prose. */
 .post-head { display: flex; flex-direction: column; gap: var(--s1); }
