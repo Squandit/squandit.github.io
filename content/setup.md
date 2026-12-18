@@ -8,7 +8,7 @@ template = "setup.html"
 [[extra.parts]]
 id = "pc"
 name = "the pc"
-blurb = "built it myself"
+blurb = "i built it myself"
 where = "pc"
 rows = [
   ["cpu", "ryzen 5 9600x"],
