@@ -2,6 +2,10 @@
 
 {% block title %}quinn's setup{% endblock title %}
 
+{#- The desk is drawn in biro. Every part in it is a button whose data-part
+    matches a part id in content/setup.md. Drawn back to front, so each
+    part's paper fill hides what's behind it. -#}
+
 {% block content %}
 <a class="home" href="{{ get_url(path='/') }}" aria-label="home">
   <svg viewBox="0 1 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 C9 12 12 7 16 3 C20 7 23 12 23 20 Z"/><path d="M12 20 Q10 22.5 12 25 T12 30"/><path d="M16 20 Q14 23 16 26 T16 31"/><path d="M20 20 Q18 22.5 20 25 T20 30"/></g><circle cx="13.5" cy="16.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="16.5" r="1.4" fill="currentColor"/></svg>
@@ -11,6 +15,257 @@
   <h1>{{ page.title }}</h1>
   <p class="muted">{{ page.description }}</p>
 </header>
+
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="bench">
+  <figure class="desk">
+  <svg class="scene" viewBox="0 -24 840 460" role="group" aria-label="my desk: pick a part to see its specs">
+    <defs>
+      <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)">
+        <path d="M0 0 V4" class="hatch-line"/>
+      </pattern>
+      <pattern id="hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <path d="M0 0 V4" class="hatch-line"/>
+      </pattern>
+      <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <g class="drawing" filter="url(#pen)">
+    <g class="ink table" aria-hidden="true">
+      <path pathLength="1" class="fill" d="M30 332 H810 L828 398 H12 Z"/>
+      <path class="shade" d="M12 398 H828 V408 H12 Z"/>
+      <path pathLength="1" d="M12 398 V408 H828 V398"/>
+      <path class="shade soft" d="M234 332 L292 332 L280 348 L226 348 Z"/>
+      <g transform="translate(40 0)">
+      <path class="shade soft" d="M378 334 Q420 330 470 334 L478 340 Q420 337 372 340 Z"/>
+      <path class="shade soft" d="M672 334 Q706 331 738 334 L744 339 Q706 336 668 339 Z"/>
+      <rect class="shade soft" x="267" y="344" width="259" height="56" rx="5"/>
+      <ellipse class="shade soft" cx="575" cy="392" rx="16" ry="5"/>
+      <ellipse class="shade soft" cx="697" cy="394" rx="52" ry="5"/>
+      <path pathLength="1" class="cable" d="M392 340 C394 334, 404 334, 412 333"/>
+      </g>
+    </g>
+    <g class="tower" transform="translate(-16 -67.4) scale(1.2)">
+    <g class="part" data-part="pc" tabindex="0" role="button" aria-label="the pc">
+      <rect class="hit" x="34" y="78" width="180" height="262" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" class="fill" x="40" y="84" width="168" height="248" rx="8"/>
+          <rect pathLength="1" x="50" y="332" width="20" height="5" rx="1.5"/>
+          <rect pathLength="1" x="178" y="332" width="20" height="5" rx="1.5"/>
+          <rect pathLength="1" x="182" y="80" width="12" height="4" rx="1"/>
+          <rect pathLength="1" class="glass" x="50" y="94" width="148" height="228" rx="4"/>
+          <path pathLength="1" class="screen" d="M168 100 L190 122 M176 100 L192 116"/>
+          <rect pathLength="1" x="182" y="104" width="10" height="56" rx="2"/>
+          <rect pathLength="1" x="182" y="166" width="10" height="56" rx="2"/>
+          <rect pathLength="1" x="182" y="228" width="10" height="56" rx="2"/>
+          <path pathLength="1" class="screen" d="M187 108 V156 M187 170 V218 M187 232 V280"/>
+          <rect pathLength="1" x="54" y="98" width="10" height="44" rx="2"/>
+          <path pathLength="1" class="screen" d="M59 102 V138"/>
+          <rect class="shade" x="52" y="270" width="124" height="50" rx="2"/>
+          <path pathLength="1" d="M52 270 H176"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M185.5 137.3 C143.6 83.1, 67.9 92.7, 39.9 149.3 C17.6 198.8, 31.2 302.6, 76.2 328.9 C121.1 355.1, 196.1 324.7, 217.4 247.5 C231.2 184.4, 208.3 101.7, 163.8 89.4 C143.6 83.1, 127.6 83.7, 110.4 105.2"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M124 70 Q126 76 124 82"/><text x="124" y="64" text-anchor="middle">the pc</text></g>
+    </g>
+    <g class="part" data-part="board" tabindex="0" role="button" aria-label="motherboard">
+      <rect class="hit" x="68" y="104" width="106" height="156" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" class="fill" x="70" y="106" width="102" height="152" rx="2"/>
+          <rect class="shade" x="70" y="106" width="16" height="42"/>
+          <path pathLength="1" class="screen" d="M90 176 H100 V196 M152 176 H164 M152 182 H160 M88 246 H124 V240 M134 250 H166"/>
+          <circle pathLength="1" class="dot" cx="78" cy="252" r="1.4"/>
+          <circle pathLength="1" class="dot" cx="164" cy="114" r="1.4"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M161.5 141.9 C138.3 107.1, 91.8 109.7, 72.3 143.0 C56.7 172.2, 60.5 236.2, 86.8 254.1 C113.0 272.0, 159.9 256.7, 176.2 210.4 C187.3 172.6, 176.9 121.2, 150.3 111.7 C138.3 107.1, 128.5 106.7, 117.1 119.1"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M74 66 Q83 82 82 100"/><text x="60" y="60" text-anchor="start">motherboard</text></g>
+    </g>
+    <g class="part" data-part="gpu" tabindex="0" role="button" aria-label="gpu">
+      <rect class="hit" x="56" y="200" width="126" height="42" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" x="58" y="202" width="6" height="38" rx="1"/>
+          <rect pathLength="1" class="fill" x="64" y="206" width="114" height="30" rx="4"/>
+          <path pathLength="1" d="M64 230 H178"/>
+          <path pathLength="1" class="screen" d="M72 212 L80 224 M164 212 L172 224"/>
+          <text class="brand" x="122" y="224" text-anchor="middle">RADEON</text>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M162.7 206.0 C134.7 196.1, 82.3 199.3, 62.0 210.8 C45.8 220.9, 53.4 240.9, 83.9 245.2 C114.5 249.5, 166.7 242.3, 182.7 226.9 C193.3 214.4, 179.0 198.6, 148.5 197.0 C134.7 196.1, 123.7 196.5, 111.4 201.0"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M124 66 Q144 133 124 200"/><text x="124" y="60" text-anchor="middle">gpu</text></g>
+    </g>
+    <g class="part" data-part="storage" tabindex="0" role="button" aria-label="storage">
+      <rect class="hit" x="92" y="180" width="58" height="16" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" class="fill" x="96" y="184" width="50" height="8" rx="1"/>
+          <circle pathLength="1" class="dot" cx="142" cy="188" r="1.3"/>
+          <rect pathLength="1" class="fill" x="134" y="282" width="36" height="24" rx="2"/>
+          <circle pathLength="1" cx="146" cy="294" r="7"/>
+          <circle pathLength="1" class="dot" cx="146" cy="294" r="1.4"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M161.4 209.0 C143.0 181.0, 108.1 184.5, 94.3 212.5 C83.2 237.0, 87.8 289.5, 108.1 303.5 C128.3 317.5, 163.3 303.5, 174.3 265.0 C181.7 233.5, 172.5 191.5, 152.2 184.5 C143.0 181.0, 135.7 181.0, 127.4 191.5"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M70 66 Q101 120 98 182"/><text x="60" y="60" text-anchor="start">storage</text></g>
+    </g>
+    <g class="part" data-part="cpu" tabindex="0" role="button" aria-label="cpu">
+      <rect class="hit" x="94" y="118" width="52" height="52" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" class="fill" x="98" y="122" width="44" height="44" rx="3"/>
+          <circle pathLength="1" cx="120" cy="144" r="17"/>
+          <circle pathLength="1" class="dot" cx="120" cy="144" r="3.5"/><path pathLength="1" d="M120 138.9 C126.8 131.2, 133.6 132.1, 136.2 138.9" transform="rotate(0 120 144)"/><path pathLength="1" d="M120 138.9 C126.8 131.2, 133.6 132.1, 136.2 138.9" transform="rotate(120 120 144)"/><path pathLength="1" d="M120 138.9 C126.8 131.2, 133.6 132.1, 136.2 138.9" transform="rotate(240 120 144)"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M140.6 125.0 C126.1 112.8, 100.4 116.3, 91.2 130.1 C83.8 142.2, 88.9 166.7, 104.3 172.2 C119.7 177.8, 145.0 169.4, 151.9 150.7 C156.3 135.5, 148.1 116.2, 133.0 114.0 C126.1 112.8, 120.6 113.2, 114.9 118.5"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M100 66 Q112 88 110 112"/><text x="96" y="60" text-anchor="middle">cpu</text></g>
+    </g>
+    <g class="part" data-part="ram" tabindex="0" role="button" aria-label="ram">
+      <rect class="hit" x="144" y="116" width="22" height="58" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <rect pathLength="1" class="fill" x="148" y="120" width="6" height="50" rx="1"/>
+          <rect pathLength="1" class="fill" x="157" y="120" width="6" height="50" rx="1"/>
+          <path pathLength="1" class="screen" d="M151 126 V164 M160 126 V164"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M167.1 128.3 C161.3 113.9, 148.3 114.7, 142.2 128.3 C137.3 140.3, 137.1 166.6, 144.1 174.1 C151.1 181.6, 164.5 175.5, 169.9 156.6 C173.7 141.0, 171.8 119.9, 164.5 115.8 C161.3 113.9, 158.6 113.7, 155.1 118.7"/>
+      <g class="note" aria-hidden="true"><path pathLength="1" d="M166 66 Q169 88 160 108"/><text x="168" y="60" text-anchor="middle">ram</text></g>
+    </g>
+    </g>
+    <g transform="translate(40 0)">
+    <g class="part" data-part="main" tabindex="0" role="button" aria-label="main screen">
+      <rect class="hit" x="240" y="40" width="368" height="294" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <path pathLength="1" class="fill" d="M380 332 Q382 318 404 316 H444 Q466 318 468 332 Z"/>
+          <rect pathLength="1" class="fill" x="414" y="252" width="20" height="64"/>
+          <path pathLength="1" class="screen" d="M420 258 V310"/>
+          <rect pathLength="1" class="fill" x="246" y="46" width="356" height="206" rx="6"/>
+          <rect pathLength="1" class="fill" x="254" y="54" width="340" height="184" rx="2"/>
+          <circle pathLength="1" class="dot" cx="424" cy="245" r="1.6"/>
+        </g>
+        <g class="ink screen">
+          <rect pathLength="1" x="260" y="59" width="328" height="7" rx="3.5"/>
+          <circle pathLength="1" class="dot" cx="267" cy="62.5" r="1.6"/>
+          <circle pathLength="1" cx="273" cy="62.5" r="1.6"/>
+          <circle pathLength="1" cx="279" cy="62.5" r="1.6"/>
+          <path pathLength="1" d="M560 62.5 H580"/>
+          <rect pathLength="1" x="260" y="72" width="158" height="160" rx="3"/>
+          <rect pathLength="1" x="424" y="72" width="164" height="77" rx="3"/>
+          <rect pathLength="1" x="424" y="155" width="164" height="77" rx="3"/>
+          <g class="squid" transform="translate(291 101) scale(3)">
+            <path pathLength="1" d="M9 20 C9 12 12 7 16 3 C20 7 23 12 23 20 Z"/>
+            <path pathLength="1" d="M12 20 Q10 22.5 12 25 T12 30"/>
+            <path pathLength="1" d="M16 20 Q14 23 16 26 T16 31"/>
+            <path pathLength="1" d="M20 20 Q18 22.5 20 25 T20 30"/>
+            <circle pathLength="1" class="dot" cx="13.5" cy="16.5" r="0.9"/>
+            <circle pathLength="1" class="dot" cx="18.5" cy="16.5" r="0.9"/>
+          </g>
+          <path pathLength="1" d="M434 84 H474 M442 93 H514 M450 102 H498 M450 111 H540 M442 120 H470 M434 129 H458 M434 138 H492"/>
+          <path pathLength="1" d="M433 167 l4 3 -4 3 M443 170 H497 M433 182 H560 M433 191 H524 M433 200 H548 M433 215 l4 3 -4 3"/>
+          <rect pathLength="1" class="dot cursor" x="443" y="214" width="5" height="8"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M545.3 104.7 C465.6 44.3, 318.5 57.3, 262.5 122.5 C217.9 179.4, 241.5 297.1, 327.9 325.7 C414.3 354.3, 560.5 317.6, 604.0 229.1 C632.6 157.0, 590.5 63.6, 504.6 50.8 C465.6 44.3, 434.5 45.3, 400.5 70.2"/>
+      <g class="note" aria-hidden="true"><text x="424" y="22" text-anchor="middle">main screen · samsung 4k</text></g>
+    </g>
+    <g class="part" data-part="side" tabindex="0" role="button" aria-label="side screen">
+      <rect class="hit" x="624" y="172" width="162" height="162" rx="6"/>
+      <g class="lift">
+        <g class="ink">
+          <path pathLength="1" class="fill" d="M674 332 Q674 320 690 318 H720 Q736 320 736 332 Z"/>
+          <rect pathLength="1" class="fill" x="698" y="266" width="14" height="52"/>
+          <rect pathLength="1" class="fill" x="630" y="178" width="150" height="88" rx="5"/>
+          <rect pathLength="1" class="fill" x="636" y="184" width="138" height="72" rx="2"/>
+        </g>
+        <g class="ink screen">
+          <path pathLength="1" d="M644 196 H700 M644 204 H682 M714 218 H766 M728 226 H766 M644 240 H690 M644 248 H714"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M764.2 211.5 C730.5 174.1, 662.7 175.0, 634.2 209.2 C611.3 239.2, 616.6 306.3, 654.8 326.1 C693.0 345.9, 761.5 331.7, 785.4 283.9 C801.7 244.7, 786.7 190.4, 748.1 179.5 C730.5 174.1, 716.3 173.4, 699.6 185.9"/>
+      <g class="note" aria-hidden="true"><text x="705" y="154" text-anchor="middle">side screen · lg</text></g>
+    </g>
+    <g class="part" data-part="keyboard" tabindex="0" role="button" aria-label="keyboard">
+      <rect class="hit" x="258" y="334" width="265" height="66" rx="6"/>
+      <g class="lift">
+        <g class="ink" transform="translate(62 -2)">
+          <rect pathLength="1" class="fill" x="200" y="340" width="257" height="57" rx="5"/>
+          <g class="keys"><rect pathLength="1" class="dk" x="207" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="225" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="239.75" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="254.5" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="269.25" y="346" width="11" height="6" rx="1"/><rect pathLength="1" x="284" y="346" width="11" height="6" rx="1"/><rect pathLength="1" x="298.75" y="346" width="11" height="6" rx="1"/><rect pathLength="1" x="313.5" y="346" width="11" height="6" rx="1"/><rect pathLength="1" x="328.25" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="343" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="357.75" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="372.5" y="346" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="387.25" y="346" width="11" height="6" rx="1"/><rect pathLength="1" x="207" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="220" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="233" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="246" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="259" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="272" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="285" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="298" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="311" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="324" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="337" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="350" y="356" width="11" height="6" rx="1"/><rect pathLength="1" x="363" y="356" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="376" y="356" width="26" height="6" rx="1"/><rect pathLength="1" class="dk" x="207" y="364" width="18" height="6" rx="1"/><rect pathLength="1" x="227" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="240" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="253" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="266" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="279" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="292" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="305" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="318" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="331" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="344" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="357" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="370" y="364" width="11" height="6" rx="1"/><rect pathLength="1" x="383" y="364" width="19" height="6" rx="1"/><rect pathLength="1" class="dk" x="207" y="372" width="22" height="6" rx="1"/><rect pathLength="1" x="231" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="244" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="257" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="270" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="283" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="296" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="309" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="322" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="335" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="348" y="372" width="11" height="6" rx="1"/><rect pathLength="1" x="361" y="372" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="374" y="372" width="28" height="6" rx="1"/><rect pathLength="1" class="dk" x="207" y="380" width="28" height="6" rx="1"/><rect pathLength="1" x="237" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="250" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="263" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="276" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="289" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="302" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="315" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="328" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="341" y="380" width="11" height="6" rx="1"/><rect pathLength="1" x="354" y="380" width="11" height="6" rx="1"/><rect pathLength="1" class="dk" x="367" y="380" width="35" height="6" rx="1"/><rect pathLength="1" class="dk" x="207" y="388" width="14" height="6" rx="1"/><rect pathLength="1" class="dk" x="223" y="388" width="14" height="6" rx="1"/><rect pathLength="1" class="dk" x="239" y="388" width="14" height="6" rx="1"/><rect pathLength="1" x="255" y="388" width="90" height="6" rx="1"/><rect pathLength="1" class="dk" x="347" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="361" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="375" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="389" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="410" y="346" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="424" y="346" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="438" y="346" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="410" y="356" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="424" y="356" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="438" y="356" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="410" y="364" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="424" y="364" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="438" y="364" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="424" y="380" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="410" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="424" y="388" width="12" height="6" rx="1"/><rect pathLength="1" class="dk" x="438" y="388" width="12" height="6" rx="1"/></g>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M483.4 345.4 C425.1 329.6, 315.0 333.6, 271.8 351.2 C237.3 366.5, 252.3 397.7, 316.2 405.0 C380.2 412.3, 490.2 402.0, 524.6 378.3 C547.5 359.0, 518.0 334.3, 454.2 331.2 C425.1 329.6, 401.9 330.0, 376.0 336.8"/>
+      <g class="note" aria-hidden="true"><text x="390" y="426" text-anchor="middle">aula f87 pro</text></g>
+    </g>
+    <g class="part" data-part="mouse" tabindex="0" role="button" aria-label="mouse">
+      <rect class="hit" x="551" y="340" width="42" height="56" rx="6"/>
+      <g class="lift">
+        <g class="ink" transform="translate(67 -4)">
+          <path pathLength="1" class="fill" d="M505 345 C516 345, 520 354, 520 366 C520 382, 514 391, 505 391 C496 391, 490 382, 490 366 C490 354, 494 345, 505 345 Z"/>
+          <path pathLength="1" d="M505 345 V351 M505 359 V364 M491 363 C498 366, 512 366, 519 363"/>
+          <rect pathLength="1" class="fill" x="502.5" y="351" width="5" height="8" rx="2.5"/>
+          <path pathLength="1" class="screen" d="M496 372 C497 380, 500 385, 504 387"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M593.7 350.6 C582.1 335.9, 558.5 336.4, 548.4 349.9 C540.4 361.8, 542.1 388.2, 555.3 395.9 C568.6 403.6, 592.5 397.8, 600.9 379.0 C606.7 363.5, 601.6 342.2, 588.2 338.0 C582.1 335.9, 577.1 335.7, 571.3 340.6"/>
+      <g class="note" aria-hidden="true"><text x="572" y="426" text-anchor="middle">attack shark x3</text></g>
+    </g>
+    <g class="part" data-part="phones" tabindex="0" role="button" aria-label="headphones">
+      <rect class="hit" x="636" y="342" width="112" height="56" rx="6"/>
+      <g class="lift">
+        <g class="ink" transform="translate(52 0)">
+          <path pathLength="1" d="M594 380 C594 340, 686 340, 686 380"/>
+          <path pathLength="1" d="M602 378 C604 350, 676 350, 678 378"/>
+          <path pathLength="1" class="screen" d="M610 360 C620 352, 660 352, 670 360"/>
+          <ellipse pathLength="1" class="fill" cx="598" cy="381" rx="9" ry="13"/>
+          <ellipse pathLength="1" class="fill" cx="682" cy="381" rx="9" ry="13"/>
+          <ellipse pathLength="1" class="dot" cx="598" cy="381" rx="4" ry="8"/>
+          <ellipse pathLength="1" class="dot" cx="682" cy="381" rx="4" ry="8"/>
+        </g>
+      </g>
+      <path class="ring" pathLength="1" d="M732.0 349.9 C705.6 336.8, 657.2 341.2, 638.7 356.6 C624.1 370.0, 631.9 396.6, 660.4 402.3 C688.9 408.0, 737.1 398.3, 751.4 377.7 C760.7 361.0, 746.8 340.1, 718.5 338.0 C705.6 336.8, 695.4 337.4, 684.2 343.4"/>
+      <g class="note" aria-hidden="true"><text x="692" y="426" text-anchor="middle">jbl tune 720bt</text></g>
+    </g>
+    </g>
+    </g>
+  </svg>
+    <figcaption class="hint">click anything, even inside the pc. h and l flip through.</figcaption>
+  </figure>
+
+  <div class="specs" aria-live="polite">
+    {% for part in page.extra.parts %}
+    <section class="part-spec{% if loop.first %} on{% endif %}" id="spec-{{ part.id }}" data-part="{{ part.id }}">
+      <p class="muted where">{% if part.where == "pc" and part.id != "pc" %}inside the pc{% else %}on the desk{% endif %}</p>
+      <h2>{{ part.name }}</h2>
+      <p class="muted blurb">{{ part.blurb }}</p>
+      <dl>
+        {% for row in part.rows %}
+        <div class="row"><dt class="nm">{{ row[0] }}</dt><dd class="desc">{{ row[1] }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endfor %}
+
+    <nav class="picks" aria-label="parts">
+      {% for where in ["pc", "desk"] %}
+      <div class="pick-row">
+        <span class="muted">{% if where == "pc" %}pc{% else %}desk{% endif %}</span>
+        <div>
+          {% for part in page.extra.parts %}{% if part.where == where %}
+          <button class="pick" type="button" data-part="{{ part.id }}" aria-controls="spec-{{ part.id }}">{% if part.id == "pc" %}all{% else %}{{ part.name }}{% endif %}<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 22 3, 40 8, 60 5 S 86 3, 99 6"/></svg></button>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
 
 {% for group in page.extra.groups %}
 <section class="spec">
@@ -22,4 +277,6 @@
   </dl>
 </section>
 {% endfor %}
+
+<script type="module" src="{{ get_url(path='setup.js', cachebust=true) }}"></script>
 {% endblock content %}

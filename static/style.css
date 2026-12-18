@@ -299,6 +299,174 @@ squid-mark {
   .spec .row { grid-template-columns: 5em 1fr; column-gap: var(--s4); }
 }
 
+/* The desk: a biro drawing of the actual setup, with the specs beside it.
+   Every part is a button. Hover lifts it and writes its name in; picking it
+   rings it in biro (the same loop as "right now"). A turbulence filter gives
+   every line a slight pen wobble. */
+.bench {
+  align-self: center;
+  width: min(1120px, 100vw - 2 * var(--s5));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: center;
+  gap: var(--s7);
+}
+
+.desk { margin: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.desk .hint { align-self: center; }
+.scene { display: block; width: 100%; height: auto; overflow: visible; }
+
+.ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink .fill { fill: var(--paper); }
+.ink .dot, .ink .dk { fill: var(--ink); }
+.ink .glass { stroke: var(--muted); stroke-width: 1.2; }
+.ink .screen, .ink.screen { stroke: var(--muted); stroke-width: 1.1; }
+.ink.screen .dot { fill: var(--muted); }
+.squid * { vector-effect: non-scaling-stroke; }
+.keys { stroke-width: .9; }
+.shade { fill: url(#hatch); stroke: none; }
+.shade.soft { opacity: .6; }
+.hatch-line { stroke: var(--muted); stroke-width: .8; }
+.table { stroke: var(--muted); }
+.table .fill { fill: var(--paper); }
+.cable { stroke: var(--muted); }
+.brand {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: .25em;
+}
+
+.part { cursor: pointer; outline: none; }
+.hit { fill: transparent; stroke: none; }
+.lift { transition: transform .3s var(--ease); }
+
+/* Things on the desk lift; the pc's insides only change ink, so they stay
+   lined up inside the case. */
+:is([data-part="main"], [data-part="side"], [data-part="keyboard"], [data-part="mouse"], [data-part="phones"]):is(:hover, :focus-visible) .lift {
+  transform: translateY(-4px);
+}
+.part:is(:hover, :focus-visible) .ink:not(.screen) { stroke: var(--mark); }
+.part:is(:hover, :focus-visible) :is(.dot, .dk) { fill: var(--mark); }
+
+.ring {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .2s var(--ease);
+  pointer-events: none;
+}
+.part.on .ring {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .8s var(--pen);
+}
+
+/* The name, written in on hover, with a pen line to the part. */
+.note { pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
+.note text {
+  fill: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  font-variation-settings: 'CASL' 1;
+}
+.note path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .4s var(--pen);
+}
+.part:is(:hover, :focus-visible, .on) .note { opacity: 1; }
+.part:is(:hover, :focus-visible, .on) .note path { stroke-dashoffset: 0; }
+.scene:has(.part:hover) .part.on:not(:hover) .note { opacity: 0; }
+
+.cursor { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* On load the pen draws the desk in, back to front. */
+.scene .ink > :not(g, text), .scene .squid > * {
+  animation: draw 1.2s var(--pen) both;
+}
+.scene .keys > * { animation: settle .5s var(--ease) both; animation-delay: 1s; }
+.scene .ink.screen > *, .scene .squid > * { animation-delay: .9s; }
+.part[data-part="pc"] .ink > * { animation-delay: 0s; }
+:is([data-part="board"], [data-part="gpu"], [data-part="storage"]) .ink > * { animation-delay: .25s; }
+:is([data-part="cpu"], [data-part="ram"]) .ink > * { animation-delay: .4s; }
+[data-part="main"] .ink:not(.screen) > * { animation-delay: .2s; }
+[data-part="side"] .ink:not(.screen) > * { animation-delay: .4s; }
+[data-part="keyboard"] .ink > :not(g) { animation-delay: .6s; }
+[data-part="mouse"] .ink > * { animation-delay: .75s; }
+[data-part="phones"] .ink > * { animation-delay: .85s; }
+@keyframes draw {
+  from { stroke-dasharray: 0 1; fill-opacity: 0; }
+  60% { fill-opacity: 0; }
+  to { stroke-dasharray: 1 0; fill-opacity: 1; }
+}
+
+/* The spec panel: what's picked, big, then its rows. */
+.specs { display: flex; flex-direction: column; gap: var(--s6); }
+.part-spec { display: flex; flex-direction: column; animation: settle .4s var(--ease) both; }
+.js .part-spec:not(.on) { display: none; }
+.part-spec .where { margin: 0 0 var(--s1); font-size: 14px; }
+.part-spec h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 650;
+  font-variation-settings: 'CASL' 1;
+  letter-spacing: -0.01em;
+}
+.part-spec .blurb { margin: var(--s1) 0 var(--s4); }
+.part-spec dl { margin: 0; }
+.part-spec .row { grid-template-columns: 4.5em 1fr; column-gap: var(--s4); padding: var(--s1) 0; }
+.part-spec dd { margin: 0; }
+
+/* Part names: the same pen underline as links, kept drawn on the pick. */
+.picks { display: flex; flex-direction: column; gap: var(--s2); }
+.pick-row { display: grid; grid-template-columns: 4.5em 1fr; column-gap: var(--s4); align-items: baseline; }
+.pick-row > .muted { font-size: 14px; }
+.pick-row > div { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.pick {
+  position: relative;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  outline: none;
+  transition: color .2s var(--ease);
+}
+.pick .scr { bottom: -3px; }
+.pick:is(:hover, :focus-visible, .on) { color: var(--ink); }
+.pick:is(:hover, :focus-visible, .on) .scr { clip-path: inset(-4px -4px -4px -4px); }
+.pick:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+@media (max-width: 960px) {
+  .bench { grid-template-columns: 1fr; gap: var(--s6); width: min(760px, 100vw - 2 * var(--s5)); }
+  .specs { max-width: var(--col); width: 100%; justify-self: center; }
+  .picks { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .ink > *, .scene .squid > *, .scene .keys > *, .part-spec, .cursor { animation: none; }
+  .ring, .part.on .ring, .note, .note path, .lift { transition: none; }
+}
+
+
 @media (max-width: 480px) {
   .row { grid-template-columns: 1fr; }
 }
