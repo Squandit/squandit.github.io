@@ -1,0 +1,26 @@
+<svg class="sk pen-in" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+<g filter="url(#pen)">
+<g class="ink contours">
+  <path pathLength="1" d="M80 98 C97 96 110 105 108 118 C106 131 92 137 77 135 C62 133 55 124 58 113 C61 103 69 99 80 98 Z"/>
+  <path pathLength="1" class="index" d="M78 79 C105 75 130 92 130 118 C130 141 105 155 76 153 C47 151 32 136 35 114 C38 95 55 81 78 79 Z"/>
+  <path pathLength="1" d="M74 59 C115 53 152 82 152 118 C152 149 119 173 76 171 C35 169 11 146 13 112 C15 83 41 63 74 59 Z"/>
+  <path pathLength="1" d="M8 34 C46 22 98 24 142 38"/>
+  <path pathLength="1" d="M60 10 C92 6 128 12 158 22"/>
+</g>
+<g class="ink">
+  <path pathLength="1" class="route" d="M22 160 C40 150 50 142 64 130 C78 118 92 116 106 108 C122 99 140 102 158 106"/>
+  <path pathLength="1" d="M16 168 L28 168 L22 157 Z"/>
+  <path pathLength="1" class="shade" d="M172 150 C186 147 204 149 216 154 C202 158 184 158 172 155 Z"/>
+  <path pathLength="1" d="M168 24 V152 M160 152 H176"/>
+  <rect pathLength="1" class="fill" x="160" y="96" width="16" height="22" rx="2"/>
+  <circle pathLength="1" class="glass" cx="168" cy="104" r="3.5"/>
+  <path pathLength="1" d="M168 28 L175 32"/>
+  <rect pathLength="1" class="fill" x="175" y="32" width="40" height="40"/>
+  <path pathLength="1" class="shade" d="M215 32 L215 72 L175 72 Z"/>
+  <path pathLength="1" d="M175 72 L215 32"/>
+  <path pathLength="1" class="fill" d="M215 32 L231 25 V65 L215 72 Z"/>
+  <path pathLength="1" class="shade" d="M231 25 L231 65 L215 72 Z"/>
+  <path pathLength="1" d="M215 72 L231 25"/>
+</g>
+</g>
+</svg>

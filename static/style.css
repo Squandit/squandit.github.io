@@ -204,8 +204,18 @@ squid-mark {
 .head h2 { font-size: 24px; letter-spacing: -0.01em; }
 .head p { margin: 0; }
 
-/* Projects: the one being built right now is the loudest thing on the page. */
-.now { display: flex; flex-direction: column; gap: var(--s4); }
+/* Projects: a sketchbook page. Each project has its biro sketch beside it,
+   the rows swap sides as you go down. The one being built right now is the
+   loudest thing on the page. */
+.col.wide { max-width: calc(760px + 2 * var(--s5)); }
+.defs { position: absolute; }
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: var(--s7);
+}
+.now .sk-text { display: flex; flex-direction: column; gap: var(--s4); }
 .now h2 {
   margin: calc(-1 * var(--s2)) 0 0;
   font-size: 32px;
@@ -253,25 +263,46 @@ squid-mark {
 }
 @keyframes pen { to { stroke-dashoffset: 0; } }
 
-/* Made with claude: each project stacked as name, what it is, where the code lives. */
+/* Where it's at, drawn as an orienteering course: start triangle, a numbered
+   control per step, the finish double circle. Solid up to now, dashed after. */
+.course { display: flex; flex-direction: column; gap: var(--s2); margin-top: var(--s2); }
+.course p { font-size: 14px; }
+.course svg { display: block; width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.course .todo { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: .02 .035; }
+.course .ahead { stroke: var(--muted); stroke-width: 1.2; }
+.course text { stroke: none; fill: var(--muted); font-size: 14px; font-variation-settings: 'CASL' 1; }
+.course text.at { fill: var(--ink); font-weight: 650; }
+.course text.num { font-size: 11px; }
+
+/* Made with claude: sketch, then name, what it is, where the code lives. */
 .made {
   display: flex;
   flex-direction: column;
-  gap: var(--s5);
+  gap: var(--s6);
   margin-top: var(--s5);
   padding-top: var(--s6);
   border-top: 1px solid var(--rule);
 }
 .projs, .posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
-.proj, .entry {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s1);
+.projs { gap: var(--s7); }
+.proj {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s7);
   color: var(--ink);
   text-decoration: none;
   outline: none;
 }
+.projs li:nth-child(even) .proj { grid-template-columns: minmax(0, 1fr) 240px; }
+.projs li:nth-child(even) .sk-fig { order: 2; }
+.proj .sk-text, .entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+}
+.entry { color: var(--ink); text-decoration: none; outline: none; }
 .proj .nm, .entry .nm {
   position: relative;
   font-size: 20px;
@@ -283,6 +314,35 @@ squid-mark {
 .proj .url { color: var(--muted); font-size: 14px; }
 :is(.proj, .entry):is(:hover, :focus-visible) .scr { clip-path: inset(-4px -4px -4px -4px); }
 :is(.proj, .entry):focus-visible .nm { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+/* The sketches: same pen as the desk. Hovering a project lifts its sketch
+   and the ink goes navy, like picking up a part on the setup page. */
+.sk-fig { display: block; }
+.sk { display: block; width: 100%; height: auto; overflow: visible; transition: transform .3s var(--ease); }
+.sk .ink, .course .ink { transition: stroke .3s var(--ease); }
+.sk .see { fill: color-mix(in srgb, var(--paper) 70%, transparent); }
+.sk .lbl { stroke: none; fill: var(--muted); font-size: 8px; font-variation-settings: 'CASL' 1; }
+.ink.contours { stroke: var(--muted); stroke-width: 1.1; }
+.ink.contours .index { stroke-width: 1.8; }
+.sk .route { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: .015 .03; }
+a.proj:is(:hover, :focus-visible) .sk { transform: translateY(-4px) rotate(-1deg); }
+a.proj:is(:hover, :focus-visible) .ink:not(.contours) { stroke: var(--mark); }
+a.proj:is(:hover, :focus-visible) :is(.dot, .dk) { fill: var(--mark); }
+
+.pen-in :is(path, rect, circle, ellipse):not(.todo, .route) { animation: draw 1.2s var(--pen) both; }
+.pen-in :is(text, .todo, .route) { animation: settle .6s var(--ease) .7s both; }
+.js .pen-in:not(.in) * { animation-play-state: paused; }
+
+@media (max-width: 720px) {
+  .now, .proj, .projs li:nth-child(even) .proj { grid-template-columns: 1fr; gap: var(--s4); }
+  .now .sk-fig, .projs .sk-fig, .projs li:nth-child(even) .sk-fig { order: -1; width: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-in *, .js .pen-in:not(.in) * { animation: none; }
+  .sk, .sk .ink { transition: none; }
+}
+
 .row {
   display: grid;
   grid-template-columns: 5em 1fr;

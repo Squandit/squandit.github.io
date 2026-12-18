@@ -1,0 +1,23 @@
+<svg class="sk pen-in" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+<g filter="url(#pen)">
+<g class="ink">
+  <rect pathLength="1" class="fill see" x="74" y="10" width="150" height="100" rx="6"/>
+  <path pathLength="1" d="M74 24 H224"/>
+  <path pathLength="1" class="glass" d="M90 40 H190 M90 50 H170"/>
+  <rect pathLength="1" class="fill see" x="48" y="30" width="150" height="100" rx="6"/>
+  <path pathLength="1" d="M48 44 H198"/>
+  <path pathLength="1" class="glass" d="M62 60 H160 M62 70 H130"/>
+  <rect pathLength="1" class="shade" x="30" y="58" width="150" height="106" rx="6"/>
+  <rect pathLength="1" class="fill see" x="22" y="50" width="150" height="106" rx="6"/>
+  <path pathLength="1" d="M22 64 H172"/>
+  <circle pathLength="1" class="glass" cx="30" cy="57" r="1.8"/>
+  <circle pathLength="1" class="glass" cx="37" cy="57" r="1.8"/>
+  <circle pathLength="1" class="glass" cx="44" cy="57" r="1.8"/>
+  <rect pathLength="1" x="32" y="72" width="130" height="15" rx="7.5"/>
+  <text class="lbl" x="42" y="82.5">search or ask</text>
+  <path pathLength="1" class="glass" d="M34 100 H120 M34 110 H138 M34 120 H104 M34 134 H122 M34 144 H88"/>
+  <path pathLength="1" class="fill" d="M140 112 H200 A8 8 0 0 1 208 120 V136 A8 8 0 0 1 200 144 H156 L148 152 V144 H140 A8 8 0 0 1 132 136 V120 A8 8 0 0 1 140 112 Z"/>
+  <path pathLength="1" class="glass" d="M142 124 H196 M142 132 H178"/>
+</g>
+</g>
+</svg>

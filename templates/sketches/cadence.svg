@@ -1,0 +1,36 @@
+<svg class="sk pen-in" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+<g filter="url(#pen)">
+<g class="ink">
+  <g transform="rotate(-8 105 112)">
+    <rect pathLength="1" class="shade" x="79" y="67" width="70" height="104" rx="12"/>
+    <path pathLength="1" d="M92 60 C92 40 82 30 66 28"/>
+    <path pathLength="1" d="M66 28 C54 28 44 36 40 45"/>
+    <path pathLength="1" d="M66 28 C60 18 56 13 50 11"/>
+    <circle pathLength="1" class="fill" cx="37" cy="52" r="8"/>
+    <circle pathLength="1" class="glass" cx="37" cy="52" r="3.5"/>
+    <circle pathLength="1" class="fill" cx="43" cy="8" r="8"/>
+    <circle pathLength="1" class="glass" cx="43" cy="8" r="3.5"/>
+    <rect pathLength="1" class="fill" x="70" y="60" width="70" height="104" rx="12"/>
+    <rect pathLength="1" class="glass" x="80" y="72" width="50" height="34" rx="3"/>
+    <path pathLength="1" class="glass" d="M86 82 H114 M86 88 H106 M86 98 H124"/>
+    <circle pathLength="1" class="dot" cx="98" cy="98" r="2"/>
+    <circle pathLength="1" cx="88" cy="134" r="7"/>
+    <circle pathLength="1" cx="105" cy="134" r="9.5"/>
+    <path pathLength="1" class="dk" d="M102 129.5 L110 134 L102 138.5 Z"/>
+    <circle pathLength="1" cx="122" cy="134" r="7"/>
+    <path pathLength="1" d="M85 134 H91 M119 134 H125 M122 131 V137"/>
+    <path pathLength="1" d="M140 112 H136 V128 H140"/>
+  </g>
+  <ellipse pathLength="1" class="dk" cx="171" cy="60" rx="5.2" ry="3.6" transform="rotate(-20 171 60)"/>
+  <ellipse pathLength="1" class="dk" cx="195" cy="53" rx="5.2" ry="3.6" transform="rotate(-20 195 53)"/>
+  <path pathLength="1" d="M175.8 58 V33 L199.8 26 V51"/>
+  <path pathLength="1" d="M175.8 39 L199.8 32"/>
+  <g transform="rotate(14 188 140)">
+    <path pathLength="1" class="shade" d="M179 120 h24 l8 8 v38 h-32 z"/>
+    <path pathLength="1" class="fill" d="M174 115 h24 l8 8 v38 h-32 z"/>
+    <path pathLength="1" class="glass" d="M180 115 v8 M186 115 v8 M192 115 v8"/>
+    <text class="lbl" x="190" y="151" text-anchor="middle">sd</text>
+  </g>
+</g>
+</g>
+</svg>

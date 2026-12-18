@@ -12,6 +12,7 @@ A quiet text page written in one blue ballpoint ink. One narrow column, small ty
 - hand-drawn navy biro underlines that draw in on link hover
 - j / k keyboard navigation
 - the setup page's desk: a biro line drawing of the real setup (pc through its glass panel, both screens, keyboard, mouse, headphones). Every part is clickable; the picked one gets the same biro loop as "right now" and its specs show beside the drawing. Shadows are diagonal hatching, and a light turbulence filter gives lines a pen wobble. Keep it to ink, muted and mark like everything else
+- the projects page is a sketchbook page, wider (760 px): every project has a biro sketch (`templates/sketches/<slug>.svg`, same pen filter and hatching as the desk) beside its text, and the rows swap sides going down. Sketches draw in as they scroll into view; hovering a project lifts its sketch and the ink goes navy. The "right now" project's progress is an orienteering course (start triangle, numbered controls, finish double circle), solid up to where it's at and dashed after, set by `course` and `at` in its front matter. A new project needs a sketch
 
 **It must never be:** busy, themed (the orienteering map version was tried and rejected), dark-mode, a card grid, or a copy of nav's site.
 

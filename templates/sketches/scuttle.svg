@@ -1,0 +1,29 @@
+<svg class="sk pen-in" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+<g filter="url(#pen)">
+<g class="ink">
+  <path pathLength="1" class="shade" d="M92 170 C104 167 144 167 158 170 C144 174 104 174 92 170 Z"/>
+  <path pathLength="1" d="M112 148 L108 165 M128 148 L132 165"/>
+  <path pathLength="1" d="M88 167 C100 163 140 163 152 167"/>
+  <rect pathLength="1" class="fill" x="14" y="16" width="212" height="132" rx="6"/>
+  <rect pathLength="1" class="glass" x="22" y="24" width="196" height="116" rx="2"/>
+  <rect pathLength="1" x="28" y="30" width="184" height="12" rx="3"/>
+  <circle pathLength="1" class="dot" cx="36" cy="36" r="2.2"/>
+  <circle pathLength="1" class="glass" cx="44" cy="36" r="2"/>
+  <circle pathLength="1" class="glass" cx="52" cy="36" r="2"/>
+  <text class="lbl" x="120" y="39" text-anchor="middle">12:04</text>
+  <rect pathLength="1" class="glass" x="194" y="33" width="11" height="6" rx="1"/>
+  <path pathLength="1" class="glass" d="M184 39 L188 33 M180 39 L182 36"/>
+  <rect pathLength="1" class="shade" x="87" y="66" width="88" height="62" rx="4"/>
+  <rect pathLength="1" class="fill" x="80" y="59" width="88" height="62" rx="4"/>
+  <rect pathLength="1" class="glass" x="86" y="65" width="76" height="12" rx="2"/>
+  <path pathLength="1" d="M91 68 V74"/>
+  <rect pathLength="1" class="glass" x="88" y="84" width="6" height="6" rx="1"/>
+  <rect pathLength="1" class="glass" x="88" y="96" width="6" height="6" rx="1"/>
+  <rect pathLength="1" class="glass" x="88" y="108" width="6" height="6" rx="1"/>
+  <path pathLength="1" class="glass" d="M100 87 H142 M100 99 H132 M100 111 H148"/>
+  <rect pathLength="1" class="fill" x="172" y="48" width="40" height="24" rx="3"/>
+  <circle pathLength="1" class="dot" cx="179" cy="56" r="2"/>
+  <path pathLength="1" class="glass" d="M185 56 H205 M178 64 H198"/>
+</g>
+</g>
+</svg>

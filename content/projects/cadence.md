@@ -6,6 +6,9 @@ weight = 1
 [extra]
 now = true
 repo = "https://github.com/Squandit/cadence"
+# where it's at, drawn as an orienteering course: start, one control per step, finish
+course = ["schematic", "board layout", "case"]
+at = 1
 +++
 
 small enough for a pocket, or maybe a band on your arm. the music goes on a micro sd card as plain mp3s.
