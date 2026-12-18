@@ -187,30 +187,49 @@ squid-mark {
 .home svg { display: block; width: 40px; height: 40px; }
 .home:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* Headings stay quiet, like a link row: name, then muted words. */
-.head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--s5); }
+/* Type scale for inner pages: 40 page title, 32 the one featured thing,
+   24 section heads, 20 list item names and ledes, 17 body, 14-15 small
+   print. Names in ink, everything that describes them in muted. */
+.head { display: flex; flex-direction: column; gap: var(--s1); }
 .head h1,
 .head h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 650;
+  font-weight: 700;
   font-variation-settings: 'CASL' 1;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
+.head h1 { font-size: 40px; }
+.head h2 { font-size: 24px; letter-spacing: -0.01em; }
 .head p { margin: 0; }
 
 /* Projects: the one being built right now is the loudest thing on the page. */
 .now { display: flex; flex-direction: column; gap: var(--s4); }
 .now h2 {
   margin: calc(-1 * var(--s2)) 0 0;
-  font-size: 24px;
-  line-height: 1.3;
-  font-weight: 650;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
   font-variation-settings: 'CASL' 1;
+  letter-spacing: -0.02em;
 }
 .now p { margin: 0; text-wrap: pretty; }
-.now .lede { margin-top: calc(-1 * var(--s3)); }
-.now .prose { display: flex; flex-direction: column; gap: var(--s4); }
-.now .links { margin-top: calc(-1 * var(--s3)); }
+.now .lede { margin-top: calc(-1 * var(--s2)); font-size: 20px; line-height: 1.45; }
+.now .prose { display: flex; flex-direction: column; gap: var(--s4); color: var(--muted); }
+
+/* The repo under the featured project: small label, the url as the link. */
+.repo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  font-size: 15px;
+}
+.repo .muted { font-size: 14px; }
+.repo a { color: var(--ink); text-decoration: none; font-weight: 550; outline: none; }
+.repo .nm { position: relative; }
+.repo a:hover .scr, .repo a:focus-visible .scr { clip-path: inset(-4px -4px -4px -4px); }
+.repo a:focus-visible .nm { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 
 /* "right now", circled in biro. The pen goes round once when the page opens. */
 .now-tag { font-size: 14px; color: var(--muted); }
@@ -234,8 +253,36 @@ squid-mark {
 }
 @keyframes pen { to { stroke-dashoffset: 0; } }
 
-/* Made with claude: the same ledger as the links, with room for longer descriptions. */
-.made { display: flex; flex-direction: column; gap: var(--s3); margin-top: var(--s4); }
+/* Made with claude: each project stacked as name, what it is, where the code lives. */
+.made {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin-top: var(--s5);
+  padding-top: var(--s6);
+  border-top: 1px solid var(--rule);
+}
+.projs, .posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
+.proj, .entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+}
+.proj .nm, .entry .nm {
+  position: relative;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650;
+  font-variation-settings: 'CASL' 1;
+}
+.proj .desc { color: var(--muted); font-size: 16px; text-wrap: pretty; }
+.proj .url { color: var(--muted); font-size: 14px; }
+:is(.proj, .entry):is(:hover, :focus-visible) .scr { clip-path: inset(-4px -4px -4px -4px); }
+:is(.proj, .entry):focus-visible .nm { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 .row {
   display: grid;
   grid-template-columns: 5em 1fr;
@@ -246,13 +293,12 @@ squid-mark {
 .row .nm { position: relative; justify-self: start; font-weight: 550; }
 .row .desc { color: var(--muted); text-wrap: pretty; }
 
-/* Writing: the date in the first column, the title as the link, and the
-   start of the post under it so you can tell them apart without clicking. */
-.posts .row .desc { font-variant-numeric: tabular-nums; }
-.posts .ex {
-  grid-column: 2;
+/* Writing: date, then the title, then the start of the post, so you can
+   tell them apart without clicking. */
+.entry .date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .ex {
   margin-top: var(--s1);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--muted);
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -261,17 +307,15 @@ squid-mark {
   overflow: hidden;
   text-wrap: pretty;
 }
-@media (max-width: 480px) {
-  .posts .ex { grid-column: 1; }
-}
 
 /* A post: one column of plain prose. */
 .post-head { display: flex; flex-direction: column; gap: var(--s1); }
 .post-head h1 {
   margin: 0;
-  font-size: 24px;
-  line-height: 1.3;
-  font-weight: 650;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   font-variation-settings: 'CASL' 1;
   text-wrap: balance;
 }
@@ -288,7 +332,7 @@ squid-mark {
 .spec { display: flex; flex-direction: column; gap: var(--s2); }
 .spec h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 650;
   font-variation-settings: 'CASL' 1;
 }

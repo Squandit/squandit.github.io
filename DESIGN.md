@@ -11,6 +11,7 @@ A quiet text page written in one blue ballpoint ink. One narrow column, small ty
 - the halftone squid on the home page (tentacles sway, eyes follow the cursor). ASCII versions, flat and 3D, were tried on 2026-12-17 and rejected: keep the dots
 - hand-drawn navy biro underlines that draw in on link hover
 - j / k keyboard navigation
+- the setup page's desk: a biro line drawing of the real setup (pc through its glass panel, both screens, keyboard, mouse, headphones). Every part is clickable; the picked one gets the same biro loop as "right now" and its specs show beside the drawing. Shadows are diagonal hatching, and a light turbulence filter gives lines a pen wobble. Keep it to ink, muted and mark like everything else
 
 **It must never be:** busy, themed (the orienteering map version was tried and rejected), dark-mode, a card grid, or a copy of nav's site.
 
@@ -49,6 +50,19 @@ No other colours. Hierarchy comes from weight and ink vs muted. Mark is a pen ma
 One family (Google Fonts):
 
 - **Recursive** for everything, the name included (for now). The name (`.name`) is weight 700, `CASL 0`, `clamp(64px, 8vw, 120px)`, tracked -0.03em. Tried and dropped on 2026-12-17: Shrikhand, Recursive 1000 casual, and two boards of display faces (caveat, unbounded, syne, bricolage, pixelify, fraunces, rubik, dm serif, outfit). Everything else: Body 17 px / 1.6, `CASL 0` (linear). Small headings `CASL 1` (casual), weight 600–650. Small print 14 px muted.
+
+Inner pages use one scale so headings never blend into body text (added 2026-12-18, after the projects and writing pages read as one flat block):
+
+| size | used for |
+|------|----------|
+| 40 px, 700 | the page title (`.head h1`), description muted under it |
+| 32–36 px, 700 | the one featured thing: the "right now" project, a picked setup part, a post title |
+| 24 px, 700 | section heads ("made with claude") |
+| 20 px, 650 | list item names (projects, devlog titles) and the featured lede |
+| 17 px | body |
+| 14–16 px | what describes a name, dates, urls: always muted |
+
+Names are ink, anything describing them is muted. Headings use `CASL 1`.
 
 Lowercase, casual copy. Swearing is fine.
 
