@@ -8,7 +8,7 @@ Quinn's site (squandit.github.io). It's a home on the internet: who he is, proje
 
 A quiet text page written in one blue ballpoint ink. One narrow column, small type, lots of empty paper. The personality lives in a few details, not the layout:
 
-- the halftone squid on the home page (tentacles sway, eyes follow the cursor). ASCII versions, flat and 3D, were tried on 2026-12-17 and rejected: keep the dots
+- the halftone squid on the home page (tentacles sway, eyes follow the cursor). It has faces (added 2026-12-19, after Cassie Evans' portrait): it blinks every few seconds, squints `-_-` at a hovered or focused link and looks at it on j/k, blinks when poked, and three quick pokes give it a fright (wide eyes, a jump, flailing tentacles). The eyes are capsules, so dot, squint and shut morph in the same halftone. It fires `squid:poke` / `squid:startle` for sounds. ASCII versions, flat and 3D, were tried on 2026-12-17 and rejected: keep the dots
 - hand-drawn navy biro underlines that draw in on link hover
 - j / k keyboard navigation
 - the setup page's desk: a biro line drawing of the real setup (pc through its glass panel, both screens, keyboard, mouse, headphones). Every part is clickable; the picked one gets the same biro loop as "right now" and its specs show beside the drawing. Shadows are diagonal hatching, and a light turbulence filter gives lines a pen wobble. Keep it to ink, muted and mark like everything else
