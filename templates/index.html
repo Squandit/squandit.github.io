@@ -1,29 +1,166 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quinn, Developer</title>
+  <meta name="description" content="The website of Quinn.">
+  <link rel="icon" href="pfp.png">
 
-{% block main_class %}hero{% endblock main_class %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quinn">
+  <meta property="og:title" content="Quinn, Developer">
+  <meta property="og:description" content="The website of Quinn.">
+  <meta property="og:url" content="https://squandit.github.io/">
+  <meta property="og:image" content="https://squandit.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-{% block content %}
-<div class="hero-text">
-  <header class="intro">
-    <h1 class="name">quinn</h1>
-    <p class="muted">squandit on the internet</p>
-  </header>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quinn, Developer">
+  <meta name="twitter:description" content="The website of Quinn.">
+  <meta name="twitter:image" content="https://squandit.github.io/og.png">
 
-  <div class="about">
-    {{ section.content | safe }}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      background: #111113;
+      color: #ededef;
+      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline 2px #2c2c31;
+      text-underline-offset: 2px;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 96px 32px;
+    }
+
+    .grey {
+      color: #8b8b94;
+    }
+
+
+    .pfp {
+      display: block;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 32px;
+      border-radius: 50%;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 32rem;
+    }
+
+    .name {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .name h1 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: 500;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    footer {
+      margin-top: 72px;
+    }
+
+
+    .in {
+      animation:
+        lift 1.2s cubic-bezier(0.16, 1, 0.3, 1) both,
+        clear 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+    }
+    .pfp.in {
+      animation-name: pop, clear;
+      animation-delay: 0ms;
+    }
+
+    @keyframes lift {
+      from { transform: translateY(12px); }
+    }
+    @keyframes pop {
+      from { transform: scale(0.85); }
+    }
+    @keyframes clear {
+      from { opacity: 0; filter: blur(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .in, .pfp.in {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <img class="pfp in" src="pfp.png" alt="">
+
+    <header>
+      <div class="name in" style="--i:0">
+        <h1>Quinn</h1>
+        <p class="grey">Developer</p>
+      </div>
+
+      <p class="in" style="--i:1">
+        I build stuff, mostly in <a href="https://www.rust-lang.org" target="_blank">Rust</a>.
+        Right now that’s <a href="https://github.com/Squandit/cadence" target="_blank">cadence</a>,
+        a tiny music player so I can go running without my phone.
+      </p>
+
+      <p class="in" style="--i:2">
+        Lately I’ve been getting into PCB design. I also switched to Linux
+        and now run <a href="https://archlinux.org" target="_blank">Arch</a> with a Dusky rice.
+      </p>
+
+      <p class="in" style="--i:3">
+        Outside of code I go orienteering and speedrun Minecraft.
+      </p>
+
+      <p class="in" style="--i:4">oh by the way <a href="https://navthings.github.io" target="_blank">@nav</a> is super cool</p>
+
+      <nav class="contact grey in" style="--i:5">
+        <a href="mailto:quinn@lommers.biz">quinn@lommers.biz</a>
+        <a href="https://github.com/Squandit" target="_blank">@squandit</a>
+      </nav>
+    </header>
+
+    <footer class="grey in" style="--i:6">i use arch btw</footer>
+
   </div>
-
-  <nav aria-label="Main">
-    <ul class="links">
-      <li><a class="lk" href="/projects/"><span class="nm">projects<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 18 2, 34 8, 52 5 S 84 2, 99 6"/></svg></span><span class="desc">things i've built</span></a></li>
-      <li><a class="lk" href="/writing/"><span class="nm">writing<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 5 C 22 8, 40 2, 60 5 S 88 7, 99 4"/></svg></span><span class="desc">devlogs, me figuring shit out</span></a></li>
-      <li><a class="lk" href="/setup/"><span class="nm">setup<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 25 3, 45 7, 70 4 S 92 5, 99 6"/></svg></span><span class="desc">what i'm running</span></a></li>
-      <li><a class="lk" href="https://github.com/Squandit"><span class="nm">github<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 4 C 20 7, 42 3, 62 6 S 86 3, 99 5"/></svg></span><span class="desc">github.com/Squandit</span></a></li>
-    </ul>
-  </nav>
-
-  <p class="hint">j and k to move, enter to open</p>
-</div>
-
-<squid-mark></squid-mark>
-{% endblock content %}
+</body>
+</html>
