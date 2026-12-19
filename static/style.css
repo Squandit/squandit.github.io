@@ -599,3 +599,42 @@ squid-mark { animation: settle 1s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   .hero-text > *, .col > *, squid-mark { animation: none; }
 }
+
+/* The sound toggle (added by sounds.js): the word "sound" in the bottom
+   corner. Off, a biro line strikes it out, drawn in like the underlines. */
+.sound {
+  position: fixed;
+  right: var(--s4);
+  bottom: var(--s3);
+  z-index: 2;
+  padding: var(--s1) var(--s2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sound:hover { color: var(--ink); }
+.sound:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.sound .strike {
+  position: absolute;
+  inset: 25% var(--s1) 25%;
+  width: calc(100% - 2 * var(--s1));
+  height: 50%;
+  overflow: visible;
+  pointer-events: none;
+  clip-path: inset(-4px calc(100% + 4px) -4px -4px);
+  transition: clip-path .35s var(--pen);
+}
+.sound .strike path { fill: none; stroke: var(--mark); stroke-width: 1.7; stroke-linecap: round; }
+.sound.off .strike { clip-path: inset(-4px -4px -4px -4px); }
+
+/* On a phone a fixed corner would sit on the text, so it goes at the end of the page. */
+@media (max-width: 720px) {
+  .sound { position: relative; display: block; margin: 0 var(--s4) var(--s5) auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound .strike { transition: none; }
+}

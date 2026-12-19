@@ -77,3 +77,14 @@ Home first screen (`.hero`): text and squid sit together as one centred group, l
 
 - transforms about 0.2–0.4 s, pen strokes 0.7–0.8 s, `cubic-bezier(.16, 1, .3, 1)`
 - with `prefers-reduced-motion`, the squid stops swaying (its eyes still follow) and underlines appear instantly
+
+## Sound
+
+Added 2026-12-19 (`static/sounds.js`), after Josh Comeau's like button. All synthesized with WebAudio, no files, each play nudged a little in pitch and volume so it never repeats exactly. Quiet, like a pen on a desk:
+
+- links and buttons: a biro click, a tick on press and a lower tack on release
+- hovering something whose underline draws in: a soft pen scratch about as long as the stroke
+- j / k / tab: a tick a semitone higher per link down the page
+- the squid: a bloop when poked (higher each poke), a squeak and a splash of bubbles on a fright
+
+Nothing plays before the first click or key (browsers block it anyway). `m` or the word "sound" (bottom right, end of the page on phones) mutes it, struck out in biro when off, and the choice is remembered.
