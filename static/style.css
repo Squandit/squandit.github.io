@@ -294,8 +294,8 @@ squid-mark {
   text-decoration: none;
   outline: none;
 }
-.projs li:nth-child(even) .proj { grid-template-columns: minmax(0, 1fr) 240px; }
-.projs li:nth-child(even) .sk-fig { order: 2; }
+.proj.flip { grid-template-columns: minmax(0, 1fr) 240px; }
+.proj.flip .sk-fig { order: 2; }
 .proj .sk-text, .entry {
   display: flex;
   flex-direction: column;
@@ -334,8 +334,8 @@ a.proj:is(:hover, :focus-visible) :is(.dot, .dk) { fill: var(--mark); }
 .js .pen-in:not(.in) * { animation-play-state: paused; }
 
 @media (max-width: 720px) {
-  .now, .proj, .projs li:nth-child(even) .proj { grid-template-columns: 1fr; gap: var(--s4); }
-  .now .sk-fig, .projs .sk-fig, .projs li:nth-child(even) .sk-fig { order: -1; width: 200px; }
+  .now, .proj, .proj.flip { grid-template-columns: 1fr; gap: var(--s4); }
+  .now .sk-fig, .projs .sk-fig, .proj.flip .sk-fig { order: -1; width: 200px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

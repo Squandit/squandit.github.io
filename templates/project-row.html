@@ -1,0 +1,11 @@
+{#- One project in a list: sketch, name, what it is, where the code lives. Wants `p` and `flip`. -#}
+<li>
+  {% if p.extra.repo %}<a class="proj{% if flip %} flip{% endif %}" href="{{ p.extra.repo }}">{% else %}<div class="proj{% if flip %} flip{% endif %}">{% endif %}
+    <span class="sk-fig">{{ load_data(path="templates/sketches/" ~ p.slug ~ ".svg", format="plain") | safe }}</span>
+    <span class="sk-text">
+      <span class="nm">{{ p.title }}<svg class="scr" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M1 6 C 22 3, 40 8, 60 5 S 86 3, 99 6"/></svg></span>
+      <span class="desc">{{ p.description }}</span>
+      {% if p.extra.repo %}<span class="url">{{ p.extra.repo | replace(from="https://", to="") }}</span>{% endif %}
+    </span>
+  {% if p.extra.repo %}</a>{% else %}</div>{% endif %}
+</li>

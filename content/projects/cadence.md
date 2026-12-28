@@ -4,7 +4,6 @@ description = "a music player for running, because i hate carrying my phone with
 weight = 1
 
 [extra]
-now = true
 repo = "https://github.com/Squandit/cadence"
 # where it's at, drawn as an orienteering course: start, one control per step, finish
 course = ["schematic", "board layout", "case"]
